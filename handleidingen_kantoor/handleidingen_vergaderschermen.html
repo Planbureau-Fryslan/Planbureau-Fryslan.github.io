@@ -5,6 +5,7 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Handleiding vergaderschermen</title>
 	<link rel="shortcut icon" href="https://planbureau.frl/wp-content/uploads/2019/03/cropped-Logo-sociale-media-PF.png">
+	<link href="https://fonts.googleapis.com/css2?family=Sora:wght@100..800&display=swap" rel="stylesheet">
 	<script>
 		function $(selector) {
 			return document.querySelector(selector)
@@ -56,6 +57,16 @@
 			font-family: Sora, Arial;
 			background-color: #F7D76D;
 		}
+		#feedback {
+			position: absolute;
+			top: 10px;
+			right: 10px;
+			text-decoration: none;
+			color: white;
+			background-color: #4C3D89;
+			border-radius: 10px;
+			padding: 5px;
+		}
 		button {
 			width: 50%;
 			max-width: 150px;
@@ -92,9 +103,10 @@
 </head>
 <body onload="setup()">
 	<h1>Handleiding vergaderschermen</h1>
+	<a id="feedback" href="mailto:bboorsma@planbureau.frl?subject=Feedback handleidingen vergaderschermen" title="Klik hier om feedback te geven op deze handleiding.">Feedback</a>
 	<p style="margin-bottom: 0;">Selecteer een vergaderscherm:</p>
 	<button onclick="refresh('wyn',null)" class="first room room_wyn">It Wynskerm</button><button onclick="refresh('sinne',null)" class="last room room_sinne">De Sinne Skerm</button>
-	<p style="margin-bottom: 0">Welk besturingssysteem gebruik je op je laptop?</p>
+	<p style="margin-bottom: 0">Welk besturingssysteem heeft je laptop?</p>
 	<button onclick="refresh(null,'macos')" class="first os os_macos">MacOS</button><button onclick="refresh(null,'windows')" class="last os os_windows">Windows</button>
 	<div class="room room_sinne" id="sinne">
 		<h2>De Sinne Skerm</h2>
@@ -107,9 +119,14 @@
 		<h3>Dongle</h3>
 		<p>Er ligt een dongle waarmee je je scherm van de laptop kunt laten zien op het scherm (en kunt delen via Teams).</p>
 		<img src="./Dongle_Sinne.png">
-		<p>Als je deze aansluit opent na korte tijd het menu voor de ClickShare Button. Mocht dat niet gebeuren, <span class="os os_null">dan moet de applicatie handmatig gestart worden. Kies bovenaan deze pagina het besturingssysteem van je laptop voor instructies.</span><span class="os os_windows os_macos">kun je in de <span class="os os_windows">Windows-verkenner naar de externe schijf <b>ClickShare</b> gaan en <b>ClickShare_for_Windows</b></span><span class="os os_macos">Finder naar de externe schijf <b>ClickShare</b> gaan en <b>ClickShare_for_MacOSX</b></span> openen.</span></p>
+		<p>Als je deze aansluit opent na korte tijd het menu voor de ClickShare Button. Mocht dat niet gebeuren, <span class="os os_null">dan moet de applicatie handmatig gestart worden. Kies bovenaan deze pagina het besturingssysteem van je laptop. Dan verschijnen hier de instructies.</span><span class="os os_windows os_macos">kun je in de <span class="os os_windows">Windows-verkenner naar de externe schijf <b>ClickShare</b> gaan en <b>ClickShare_for_Windows</b></span><span class="os os_macos">Finder naar de externe schijf <b>ClickShare</b> gaan en <b>ClickShare_for_MacOSX</b></span> openen.</span></p>
 		<img src="ClickShareVenster_Sinne.png">
 		<p>Vervolgens kun je in het venster van ClickShare kiezen of je het hele scherm wilt delen of een bepaald venster. Door vervolgens op het witte cirkeltje te klikken, deel je het scherm. Op de grote knop op de dongle drukken werkt ook.</p>
+		<h3>Whiteboard</h3>
+		<p>Verder zit er nog een Whiteboard functionaliteit in het Meetingboard. Klik hiervoor op betreffende knop:</p>
+		<img src="KnopWhiteboardfunctieSinne.png" style="border-radius: 10px;">
+		<p>Als je het Whiteboard wilt bewaren, moet je wel in een vergadering zitten. Dit kan door eerst het Whiteboard te openen en dan een vergadering te starten (en dan bijvoorbeeld jezelf uit te nodigen) of dit vanuit een bestaande vergadering doen via het deelmenu en dan te klikken op 'Microsoft Whiteboard'.</p>
+		<p>Als je klaar bent, wordt het Whiteboard opgeslagen in de map 'Whiteboards' in je OneDrive.</p>
 	</div>
 	<div class="room room_wyn" id="wyn">
 		<h2>It Wynskerm</h2>
@@ -125,7 +142,7 @@
 		<p>Als het lichtje op de dongle langzaam groen in- en uitfade, kun je op de knop op de dongle klikken en wordt je scherm gedeeld.</p>
 		<img src="Dongle_Wyn.png">
 		<p class="os os_macos">Het kan zijn dat je deze melding krijgt:</p>
-		<img class="os os_macos" src="MacOS_Verbinding toestaan_Wyn.png">
+		<img class="os os_macos" src="MacOS_Verbinding toestaan_Wyn.png" style="border-radius: 25px;">
 		<p class="os os_macos">Hier kun je op 'Sta toe' klikken.</p>
 		<p class="os os_windows">Als onderstaand venster opent, kun je op 'Press to share' klikken om je scherm te delen.</p>
 		<img class="os os_windows" src="Yealink Wireless Presentation Pod.png">
