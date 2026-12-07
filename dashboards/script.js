@@ -5,7 +5,7 @@ Bij eerste storyboard:
 	<script type="text/javascript" src="https://planbureau-fryslan.github.io/dashboards/script.js"></script>
 Bij alle storyboards:
 	<div id="dashboard_<unique_identifier>"></div>
-	<script>load_storyboard(unique_identifier,workbookname,config)</script>
+	<script>load_storyboard(unique_identifier,config)</script>
 */
 
 
@@ -31,11 +31,11 @@ function get_layout(dashboarddiv,config) {
 }
 
 
-function load_storyboard(container,workbookname,config) {
+function load_storyboard(container,config) {
 	/*
 	container: id van de div waar het storyboard in geplaatst wordt
-	workbookname: De naam van het workbook in Tableau Public
 	config: een object met:
+		- workbookname: De naam van het workbook in Tableau Public
 		- storyWidth: de breedte (px) van het storyboard
 		- dashboards: een array van objecten voor alle dashboards, waarbij elk object deze keys heeft:
 			- name: De naam van het dashboards (in Tableau)
@@ -85,7 +85,7 @@ function load_storyboard(container,workbookname,config) {
 					<object class='tableauViz'  style='display:none;width:${dashboardwidth};height:${dashboardheight+27}px'>
 						<param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' />
 						<param name='embed_code_version' value='3' />
-						<param name='path' value='views&#47;${workbookname}&#47;${dashboard.name}?:language=nl-NL&amp;:embed=true&amp;:sid=&amp;:redirect=auth' />
+						<param name='path' value='views&#47;${config.workbookname}&#47;${dashboard.name}?:language=nl-NL&amp;:embed=true&amp;:sid=&amp;:redirect=auth' />
 						<param name='toolbar' value='yes' />
 						<param name='animate_transition' value='yes' />
 						<param name='display_static_image' value='no' />

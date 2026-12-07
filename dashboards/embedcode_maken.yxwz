@@ -82,7 +82,7 @@
       </GuiSettings>
       <Properties>
         <Configuration>
-          <TempFile>C:\Users\BBoorsma\AppData\Local\Temp\Engine_24216_fe1c82750271415db0f1eb1205092ba5_\Engine_16024_f48cc498a9b9462cbdc3a27332726158_.yxdb</TempFile>
+          <TempFile>C:\Users\BBoorsma\AppData\Local\Temp\Engine_55936_f659fcd708d541d0a3afd84ca8388d75_\Engine_16024_0e64f6ec03fd4a26aff18538eb03b9cb_.yxdb</TempFile>
           <TempFileDataProfiling />
           <Layout>
             <ViewMode>Single</ViewMode>
@@ -249,7 +249,7 @@
       </GuiSettings>
       <Properties>
         <Configuration>
-          <TempFile>C:\Users\BBoorsma\AppData\Local\Temp\Engine_24216_fe1c82750271415db0f1eb1205092ba5_\Engine_16024_540a888537a84296bb05265aed8a1d59_.yxdb</TempFile>
+          <TempFile>C:\Users\BBoorsma\AppData\Local\Temp\Engine_55936_f659fcd708d541d0a3afd84ca8388d75_\Engine_16024_e8718cfc3aa4471a9f2c48569f66f9fe_.yxdb</TempFile>
           <TempFileDataProfiling />
           <Layout>
             <ViewMode>Single</ViewMode>
@@ -419,11 +419,11 @@
     </Node>
     <Node ToolID="15">
       <GuiSettings Plugin="AlteryxBasePluginsGui.BrowseV2.BrowseV2">
-        <Position x="2454" y="90" />
+        <Position x="2550" y="90" />
       </GuiSettings>
       <Properties>
         <Configuration>
-          <TempFile>C:\Users\BBoorsma\AppData\Local\Temp\Engine_24216_fe1c82750271415db0f1eb1205092ba5_\Engine_16024_24107bd6a5564013bab1596571f7a28d_.yxdb</TempFile>
+          <TempFile>C:\Users\BBoorsma\AppData\Local\Temp\Engine_55936_f659fcd708d541d0a3afd84ca8388d75_\Engine_16024_d65db1614f0f4c8b89d5932d5dcce580_.yxdb</TempFile>
           <TempFileDataProfiling />
           <Layout>
             <ViewMode>Single</ViewMode>
@@ -685,12 +685,12 @@
       <Properties>
         <Configuration>
           <FormulaFields>
-            <FormulaField expression="'{&quot;name&quot;:&quot;'+REGEX_Replace([DashboardName],&quot;\s&quot;,&quot;&quot;)+'&quot;,&quot;caption&quot;:&quot;'+[_caption]+'&quot;,&quot;heights&quot;:{&quot;D&quot;:'+[Desktop]+',&quot;T&quot;:'+[Tablet]+',&quot;P&quot;:'+[Phone]+'}}'" field="json" size="1073741823" type="V_WString" enabled="true" />
+            <FormulaField expression="'{name:&quot;'+REGEX_Replace([DashboardName],&quot;\s&quot;,&quot;&quot;)+'&quot;,caption:&quot;'+[_caption]+'&quot;,heights:{D:'+[Desktop]+',T:'+[Tablet]+',P:'+[Phone]+'}}'" field="json" size="1073741823" type="V_WString" enabled="true" />
           </FormulaFields>
         </Configuration>
         <Annotation DisplayMode="0">
           <Name />
-          <DefaultAnnotationText>json = '{"name":"'+REGEX_Replace([DashboardName],"\s","")+'","caption":"'+[_capt...</DefaultAnnotationText>
+          <DefaultAnnotationText>json = '{name:"'+REGEX_Replace([DashboardName],"\s","")+'",caption:"'+[_caption]...</DefaultAnnotationText>
           <Left value="False" />
         </Annotation>
         <MetaInfo connection="Output">
@@ -703,7 +703,7 @@
             <Field name="_caption" size="1073741823" source="CrossTab:Header:RegExOut2:@caption:First:JSONParse: " type="V_WString" />
             <Field name="_captured_sheet" size="1073741823" source="CrossTab:Header:RegExOut2:@captured-sheet:First:JSONParse: " type="V_WString" />
             <Field name="_id" size="1073741823" source="CrossTab:Header:RegExOut2:@id:First:JSONParse: " type="V_WString" />
-            <Field name="json" size="1073741823" source="Formula: '{&quot;name&quot;:&quot;'+REGEX_Replace([DashboardName],&quot;\s&quot;,&quot;&quot;)+'&quot;,&quot;caption&quot;:&quot;'+[_caption]+'&quot;,&quot;heights&quot;:{&quot;D&quot;:'+[Desktop]+',&quot;T&quot;:'+[Tablet]+',&quot;P&quot;:'+[Phone]+'}}'" type="V_WString" />
+            <Field name="json" size="1073741823" source="Formula: '{name:&quot;'+REGEX_Replace([DashboardName],&quot;\s&quot;,&quot;&quot;)+'&quot;,caption:&quot;'+[_caption]+'&quot;,heights:{D:'+[Desktop]+',T:'+[Tablet]+',P:'+[Phone]+'}}'" type="V_WString" />
           </RecordInfo>
         </MetaInfo>
       </Properties>
@@ -867,7 +867,7 @@
       </GuiSettings>
       <Properties>
         <Configuration>
-          <TempFile>C:\Users\BBoorsma\AppData\Local\Temp\Engine_24216_fe1c82750271415db0f1eb1205092ba5_\Engine_16024_f1560a85d9ef4ec0981332dc126e77c6_.yxdb</TempFile>
+          <TempFile>C:\Users\BBoorsma\AppData\Local\Temp\Engine_55936_f659fcd708d541d0a3afd84ca8388d75_\Engine_16024_026f19ac415642979d0c10b997df9d00_.yxdb</TempFile>
           <TempFileDataProfiling />
           <Layout>
             <ViewMode>Single</ViewMode>
@@ -1390,12 +1390,14 @@
             <Field name="json" size="1073741823" source="Summarize: Concat - json" type="V_WString" />
             <Field name="StoryHeight" size="1073741823" source="CrossTab:Header:RegExOut1:StoryHeight:First:JSONParse: " type="V_WString" />
             <Field name="StoryWidth" size="1073741823" source="CrossTab:Header:RegExOut1:StoryWidth:First:JSONParse: " type="V_WString" />
+            <Field name="Public_name" size="1073741823" source="JSONParse: " type="V_WString" />
           </RecordInfo>
         </MetaInfo>
         <MetaInfo connection="Right">
           <RecordInfo>
             <Field name="StoryHeight" size="1073741823" source="CrossTab:Header:RegExOut1:StoryHeight:First:JSONParse: " type="V_WString" />
             <Field name="StoryWidth" size="1073741823" source="CrossTab:Header:RegExOut1:StoryWidth:First:JSONParse: " type="V_WString" />
+            <Field name="Public_name" size="1073741823" source="JSONParse: " type="V_WString" />
           </RecordInfo>
         </MetaInfo>
       </Properties>
@@ -1408,20 +1410,20 @@
       <Properties>
         <Configuration>
           <FormulaFields>
-            <FormulaField expression="'{storyWidth:'+[StoryWidth]+', dashboards: '+[json]+'}'" field="json" size="1073741823" type="V_WString" enabled="true" />
+            <FormulaField expression="'{workbookname:&quot;'+[Public_name]+'&quot;,storyWidth:'+[StoryWidth]+', dashboards: '+[json]+'}'" field="json" size="1073741823" type="V_WString" enabled="true" />
           </FormulaFields>
         </Configuration>
         <Annotation DisplayMode="0">
           <Name />
-          <DefaultAnnotationText><![CDATA[json = '{storyWidth:'+[StoryWidth]+', dashboards: '+[json]+'}'
-]]></DefaultAnnotationText>
+          <DefaultAnnotationText>json = '{workbookname:"'+[Public_name]+'",storyWidth:'+[StoryWidth]+', dashboard...</DefaultAnnotationText>
           <Left value="False" />
         </Annotation>
         <MetaInfo connection="Output">
           <RecordInfo>
-            <Field name="json" size="1073741823" source="Formula: '{storyWidth:'+[StoryWidth]+', dashboards: '+[json]+'}'" type="V_WString" />
+            <Field name="json" size="1073741823" source="Formula: '{workbookname:&quot;'+[Public_name]+'&quot;,storyWidth:'+[StoryWidth]+', dashboards: '+[json]+'}'" type="V_WString" />
             <Field name="StoryHeight" size="1073741823" source="CrossTab:Header:RegExOut1:StoryHeight:First:JSONParse: " type="V_WString" />
             <Field name="StoryWidth" size="1073741823" source="CrossTab:Header:RegExOut1:StoryWidth:First:JSONParse: " type="V_WString" />
+            <Field name="Public_name" size="1073741823" source="JSONParse: " type="V_WString" />
           </RecordInfo>
         </MetaInfo>
       </Properties>
@@ -1534,6 +1536,95 @@
         </MetaInfo>
       </Properties>
       <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxMultiFieldFormula" />
+    </Node>
+    <Node ToolID="56">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.Filter.Filter">
+        <Position x="438" y="294" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <Expression>[JSON_Name] = "workbook.repository-location.@id"</Expression>
+          <Mode>Custom</Mode>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText>[JSON_Name] = "workbook.repository-location.@id"</DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+        <MetaInfo connection="True">
+          <RecordInfo>
+            <Field name="JSON_Name" size="1073741823" source="JSONParse: " type="V_WString" />
+            <Field name="JSON_ValueString" size="1073741823" source="JSONParse: " type="V_WString" />
+          </RecordInfo>
+        </MetaInfo>
+        <MetaInfo connection="False">
+          <RecordInfo>
+            <Field name="JSON_Name" size="1073741823" source="JSONParse: " type="V_WString" />
+            <Field name="JSON_ValueString" size="1073741823" source="JSONParse: " type="V_WString" />
+          </RecordInfo>
+        </MetaInfo>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxFilter" />
+    </Node>
+    <Node ToolID="57">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.AppendFields.AppendFields">
+        <Position x="1302" y="558" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <CartesianMode>Error</CartesianMode>
+          <SelectConfiguration>
+            <Configuration outputConnection="Output">
+              <OrderChanged value="False" />
+              <CommaDecimal value="False" />
+              <SelectFields>
+                <SelectField field="Source_JSON_Name" selected="False" input="Source_" />
+                <SelectField field="Source_JSON_ValueString" selected="True" rename="Public_name" input="Source_" />
+                <SelectField field="*Unknown" selected="True" />
+              </SelectFields>
+            </Configuration>
+          </SelectConfiguration>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+        <MetaInfo connection="Output">
+          <RecordInfo>
+            <Field name="StoryHeight" size="1073741823" source="CrossTab:Header:RegExOut1:StoryHeight:First:JSONParse: " type="V_WString" />
+            <Field name="StoryWidth" size="1073741823" source="CrossTab:Header:RegExOut1:StoryWidth:First:JSONParse: " type="V_WString" />
+            <Field name="Public_name" size="1073741823" source="JSONParse: " type="V_WString" />
+          </RecordInfo>
+        </MetaInfo>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxAppendFields" />
+    </Node>
+    <Node ToolID="58">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.AlteryxSelect.AlteryxSelect">
+        <Position x="2454" y="90" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <OrderChanged value="False" />
+          <CommaDecimal value="False" />
+          <SelectFields>
+            <SelectField field="json" selected="True" />
+            <SelectField field="*Unknown" selected="False" />
+          </SelectFields>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+        <MetaInfo connection="Output">
+          <RecordInfo>
+            <Field name="json" size="1073741823" source="Formula: '{workbookname:&quot;'+[Public_name]+'&quot;,storyWidth:'+[StoryWidth]+', dashboards: '+[json]+'}'" type="V_WString" />
+          </RecordInfo>
+        </MetaInfo>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxSelect" />
     </Node>
     <Node ToolID="38">
       <GuiSettings Plugin="AlteryxBasePluginsGui.RegEx.RegEx">
@@ -1851,6 +1942,10 @@
       <Destination ToolID="6" Connection="Input" />
     </Connection>
     <Connection>
+      <Origin ToolID="5" Connection="False" />
+      <Destination ToolID="56" Connection="Input" />
+    </Connection>
+    <Connection>
       <Origin ToolID="6" Connection="Output" />
       <Destination ToolID="7" Connection="Input" />
     </Connection>
@@ -1935,7 +2030,7 @@
       <Destination ToolID="50" Connection="Left" />
     </Connection>
     <Connection>
-      <Origin ToolID="48" Connection="Output" />
+      <Origin ToolID="57" Connection="Output" />
       <Destination ToolID="50" Connection="Right" />
     </Connection>
     <Connection>
@@ -2023,6 +2118,14 @@
       <Destination ToolID="49" Connection="Input" />
     </Connection>
     <Connection>
+      <Origin ToolID="48" Connection="Output" />
+      <Destination ToolID="57" Connection="Targets" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="56" Connection="True" />
+      <Destination ToolID="57" Connection="Source" />
+    </Connection>
+    <Connection>
       <Origin ToolID="49" Connection="Output" />
       <Destination ToolID="48" Connection="Input" />
     </Connection>
@@ -2032,11 +2135,15 @@
     </Connection>
     <Connection>
       <Origin ToolID="51" Connection="Output" />
-      <Destination ToolID="15" Connection="Input" />
+      <Destination ToolID="58" Connection="Input" />
     </Connection>
     <Connection>
       <Origin ToolID="52" Connection="Output" />
       <Destination ToolID="26" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="58" Connection="Output" />
+      <Destination ToolID="15" Connection="Input" />
     </Connection>
     <Connection>
       <Origin ToolID="38" Connection="Output" />

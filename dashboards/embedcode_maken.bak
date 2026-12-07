@@ -1,0 +1,2178 @@
+<?xml version="1.0"?>
+<AlteryxDocument yxmdVer="2026.4">
+  <Nodes>
+    <Node ToolID="1">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.BlobInput.BlobInput">
+        <Position x="54" y="234" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <FileName>C:\Users\BBoorsma\OneDrive - Stichting Fries Sociaal Planbureau\0-Temp\Nabijheid voorzieningen test devicelayouts.twb</FileName>
+          <ModifyMethod>Suffix</ModifyMethod>
+          <ModifyFilename_Field />
+          <ModifyFilename_StopOnError value="True" />
+          <SplitBlobs value="False" />
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+        <Dependencies>
+          <Implicit />
+        </Dependencies>
+        <MetaInfo connection="Output">
+          <RecordInfo>
+            <Field name="Blob" size="2147483647" source="BlobInput: " type="Blob" />
+          </RecordInfo>
+        </MetaInfo>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxBlobInput" />
+    </Node>
+    <Node ToolID="2">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.BlobConvert.BlobConvert">
+        <Position x="150" y="234" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <ToBlob value="False" />
+          <from_Field>Blob</from_Field>
+          <from_Mode>Text</from_Mode>
+          <from_textCodePage>65001</from_textCodePage>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+        <MetaInfo connection="Output">
+          <RecordInfo>
+            <Field name="Blob" size="1073741823" source="BlobConvert: Text - CodePage: 65001" type="V_WString" />
+          </RecordInfo>
+        </MetaInfo>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxBlobConvert" />
+    </Node>
+    <Node ToolID="3">
+      <GuiSettings Plugin="XML Parse.yxmc">
+        <Position x="246" y="234" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <Value name="Drop Down (14)">Blob</Value>
+          <Value name="Check Box (28)">False</Value>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+        <MetaInfo connection="Output3">
+          <RecordInfo>
+            <Field name="JSON_Name" size="1073741823" source="JSONParse: " type="V_WString" />
+            <Field name="JSON_ValueString" size="1073741823" source="JSONParse: " type="V_WString" />
+          </RecordInfo>
+        </MetaInfo>
+      </Properties>
+      <EngineSettings Macro="..\..\..\..\Stichting Fries Sociaal Planbureau\Data - Data-infrastructuur - Data-infrastructuur\03 AlteryxMacros\XML Parse\XML Parse mp.yxmc" />
+    </Node>
+    <Node ToolID="4">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.BrowseV2.BrowseV2">
+        <Position x="918" y="90" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <TempFile>C:\Users\BBoorsma\AppData\Local\Temp\Engine_24216_fe1c82750271415db0f1eb1205092ba5_\Engine_16024_f48cc498a9b9462cbdc3a27332726158_.yxdb</TempFile>
+          <TempFileDataProfiling />
+          <Layout>
+            <ViewMode>Single</ViewMode>
+            <ViewSize value="100" />
+            <View1>
+              <DefaultTab>Profile</DefaultTab>
+              <Hints>
+                <Table />
+              </Hints>
+            </View1>
+            <View2 />
+          </Layout>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxBrowseV2" />
+    </Node>
+    <Node ToolID="5">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.Filter.Filter">
+        <Position x="342" y="234" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <Expression>StartsWith([JSON_Name], "workbook.dashboards.dashboard.")</Expression>
+          <Mode>Custom</Mode>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText>StartsWith([JSON_Name], "workbook.dashboards.dashboard.")</DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+        <MetaInfo connection="True">
+          <RecordInfo>
+            <Field name="JSON_Name" size="1073741823" source="JSONParse: " type="V_WString" />
+            <Field name="JSON_ValueString" size="1073741823" source="JSONParse: " type="V_WString" />
+          </RecordInfo>
+        </MetaInfo>
+        <MetaInfo connection="False">
+          <RecordInfo>
+            <Field name="JSON_Name" size="1073741823" source="JSONParse: " type="V_WString" />
+            <Field name="JSON_ValueString" size="1073741823" source="JSONParse: " type="V_WString" />
+          </RecordInfo>
+        </MetaInfo>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxFilter" />
+    </Node>
+    <Node ToolID="6">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.RegEx.RegEx">
+        <Position x="438" y="234" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <Field>JSON_Name</Field>
+          <RegExExpression value="^workbook\.dashboards\.dashboard\.(\d+)\.(.*)$" />
+          <CaseInsensitve value="True" />
+          <Method>ParseComplex</Method>
+          <Replace expression="">
+            <CopyUnmatched value="True" />
+          </Replace>
+          <ParseSimple>
+            <SplitToRows value="False" />
+            <RootName>JSON_Name</RootName>
+            <NumFields value="3" />
+            <ErrorHandling>Warn</ErrorHandling>
+          </ParseSimple>
+          <ParseComplex>
+            <Field field="dashboard_num" type="V_WString" size="1073741823" />
+            <Field field="RegExOut1" type="V_WString" size="1073741823" />
+          </ParseComplex>
+          <Match>
+            <Field>JSON_Name_Matched</Field>
+            <ErrorUnmatched value="False" />
+          </Match>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+        <MetaInfo connection="Output">
+          <RecordInfo>
+            <Field name="JSON_Name" size="1073741823" source="JSONParse: " type="V_WString" />
+            <Field name="JSON_ValueString" size="1073741823" source="JSONParse: " type="V_WString" />
+            <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
+            <Field description="RegEx: Parsed from JSON_Name" name="RegExOut1" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
+          </RecordInfo>
+        </MetaInfo>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxRegEx" />
+    </Node>
+    <Node ToolID="7">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.Filter.Filter">
+        <Position x="534" y="234" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <Expression>[RegExOut1] IN ("@name","size.@maxheight","size.@maxwidth")</Expression>
+          <Mode>Custom</Mode>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText>[RegExOut1] IN ("@name","size.@maxheight","size.@maxwidth")</DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+        <MetaInfo connection="True">
+          <RecordInfo>
+            <Field name="JSON_Name" size="1073741823" source="JSONParse: " type="V_WString" />
+            <Field name="JSON_ValueString" size="1073741823" source="JSONParse: " type="V_WString" />
+            <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
+            <Field description="RegEx: Parsed from JSON_Name" name="RegExOut1" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
+          </RecordInfo>
+        </MetaInfo>
+        <MetaInfo connection="False">
+          <RecordInfo>
+            <Field name="JSON_Name" size="1073741823" source="JSONParse: " type="V_WString" />
+            <Field name="JSON_ValueString" size="1073741823" source="JSONParse: " type="V_WString" />
+            <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
+            <Field description="RegEx: Parsed from JSON_Name" name="RegExOut1" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
+          </RecordInfo>
+        </MetaInfo>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxFilter" />
+    </Node>
+    <Node ToolID="8">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.Filter.Filter">
+        <Position x="630" y="234" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <Expression>StartsWith([RegExOut1], "devicelayouts")</Expression>
+          <Mode>Custom</Mode>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText>StartsWith([RegExOut1], "devicelayouts")</DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+        <MetaInfo connection="True">
+          <RecordInfo>
+            <Field name="JSON_Name" size="1073741823" source="JSONParse: " type="V_WString" />
+            <Field name="JSON_ValueString" size="1073741823" source="JSONParse: " type="V_WString" />
+            <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
+            <Field description="RegEx: Parsed from JSON_Name" name="RegExOut1" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
+          </RecordInfo>
+        </MetaInfo>
+        <MetaInfo connection="False">
+          <RecordInfo>
+            <Field name="JSON_Name" size="1073741823" source="JSONParse: " type="V_WString" />
+            <Field name="JSON_ValueString" size="1073741823" source="JSONParse: " type="V_WString" />
+            <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
+            <Field description="RegEx: Parsed from JSON_Name" name="RegExOut1" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
+          </RecordInfo>
+        </MetaInfo>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxFilter" />
+    </Node>
+    <Node ToolID="9">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.BrowseV2.BrowseV2">
+        <Position x="1494" y="234" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <TempFile>C:\Users\BBoorsma\AppData\Local\Temp\Engine_24216_fe1c82750271415db0f1eb1205092ba5_\Engine_16024_540a888537a84296bb05265aed8a1d59_.yxdb</TempFile>
+          <TempFileDataProfiling />
+          <Layout>
+            <ViewMode>Single</ViewMode>
+            <ViewSize value="100" />
+            <View1>
+              <DefaultTab>Profile</DefaultTab>
+              <Hints>
+                <Table />
+              </Hints>
+            </View1>
+            <View2 />
+          </Layout>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxBrowseV2" />
+    </Node>
+    <Node ToolID="10">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.RegEx.RegEx">
+        <Position x="726" y="234" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <Field>RegExOut1</Field>
+          <RegExExpression value="^devicelayouts\.devicelayout\.(\d+)\.(.*)$" />
+          <CaseInsensitve value="True" />
+          <Method>ParseComplex</Method>
+          <Replace expression="">
+            <CopyUnmatched value="True" />
+          </Replace>
+          <ParseSimple>
+            <SplitToRows value="False" />
+            <RootName>RegExOut1</RootName>
+            <NumFields value="3" />
+            <ErrorHandling>Warn</ErrorHandling>
+          </ParseSimple>
+          <ParseComplex>
+            <Field field="devicelayout_num" type="V_WString" size="1073741823" />
+            <Field field="RegExOut2" type="V_WString" size="1073741823" />
+          </ParseComplex>
+          <Match>
+            <Field>JSON_Name_Matched</Field>
+            <ErrorUnmatched value="False" />
+          </Match>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+        <MetaInfo connection="Output">
+          <RecordInfo>
+            <Field name="JSON_Name" size="1073741823" source="JSONParse: " type="V_WString" />
+            <Field name="JSON_ValueString" size="1073741823" source="JSONParse: " type="V_WString" />
+            <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
+            <Field description="RegEx: Parsed from JSON_Name" name="RegExOut1" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
+            <Field description="RegEx: Parsed from RegExOut1" name="devicelayout_num" size="1073741823" source="RegEx: Parsed from RegExOut1" type="V_WString" />
+            <Field description="RegEx: Parsed from RegExOut1" name="RegExOut2" size="1073741823" source="RegEx: Parsed from RegExOut1" type="V_WString" />
+          </RecordInfo>
+        </MetaInfo>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxRegEx" />
+    </Node>
+    <Node ToolID="11">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.Filter.Filter">
+        <Position x="918" y="234" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <Expression>[RegExOut2] IN ("@name","size.@maxheight")</Expression>
+          <Mode>Custom</Mode>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText>[RegExOut2] IN ("@name","size.@maxheight")</DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+        <MetaInfo connection="True">
+          <RecordInfo>
+            <Field name="JSON_Name" size="1073741823" source="JSONParse: " type="V_WString" />
+            <Field name="JSON_ValueString" size="1073741823" source="JSONParse: " type="V_WString" />
+            <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
+            <Field description="RegEx: Parsed from JSON_Name" name="RegExOut1" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
+            <Field description="RegEx: Parsed from RegExOut1" name="devicelayout_num" size="1073741823" source="RegEx: Parsed from RegExOut1" type="V_WString" />
+            <Field description="RegEx: Parsed from RegExOut1" name="RegExOut2" size="1073741823" source="RegEx: Parsed from RegExOut1" type="V_WString" />
+          </RecordInfo>
+        </MetaInfo>
+        <MetaInfo connection="False">
+          <RecordInfo>
+            <Field name="JSON_Name" size="1073741823" source="JSONParse: " type="V_WString" />
+            <Field name="JSON_ValueString" size="1073741823" source="JSONParse: " type="V_WString" />
+            <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
+            <Field description="RegEx: Parsed from JSON_Name" name="RegExOut1" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
+            <Field description="RegEx: Parsed from RegExOut1" name="devicelayout_num" size="1073741823" source="RegEx: Parsed from RegExOut1" type="V_WString" />
+            <Field description="RegEx: Parsed from RegExOut1" name="RegExOut2" size="1073741823" source="RegEx: Parsed from RegExOut1" type="V_WString" />
+          </RecordInfo>
+        </MetaInfo>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxFilter" />
+    </Node>
+    <Node ToolID="12">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.AlteryxSelect.AlteryxSelect">
+        <Position x="630" y="90" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <OrderChanged value="False" />
+          <CommaDecimal value="False" />
+          <SelectFields>
+            <SelectField field="JSON_Name" selected="False" />
+            <SelectField field="dashboard_num" selected="True" type="Byte" size="1" />
+            <SelectField field="RegExOut1" selected="True" rename="Name" />
+            <SelectField field="*Unknown" selected="True" />
+          </SelectFields>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+        <MetaInfo connection="Output">
+          <RecordInfo>
+            <Field name="JSON_ValueString" size="1073741823" source="JSONParse: " type="V_WString" />
+            <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" source="RegEx: Parsed from JSON_Name" type="Byte" />
+            <Field description="RegEx: Parsed from JSON_Name" name="Name" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
+          </RecordInfo>
+        </MetaInfo>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxSelect" />
+    </Node>
+    <Node ToolID="13">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.AlteryxSelect.AlteryxSelect">
+        <Position x="1110" y="234" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <OrderChanged value="False" />
+          <CommaDecimal value="False" />
+          <SelectFields>
+            <SelectField field="JSON_Name" selected="False" />
+            <SelectField field="dashboard_num" selected="True" type="Byte" size="1" />
+            <SelectField field="RegExOut1" selected="False" />
+            <SelectField field="devicelayout_num" selected="True" type="Byte" size="1" />
+            <SelectField field="RegExOut2" selected="True" rename="Name" />
+            <SelectField field="*Unknown" selected="True" />
+          </SelectFields>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+        <MetaInfo connection="Output">
+          <RecordInfo>
+            <Field name="JSON_ValueString" size="1073741823" source="JSONParse: " type="V_WString" />
+            <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" source="RegEx: Parsed from JSON_Name" type="Byte" />
+            <Field description="RegEx: Parsed from RegExOut1" name="devicelayout_num" source="RegEx: Parsed from RegExOut1" type="Byte" />
+            <Field description="RegEx: Parsed from RegExOut1" name="Name" size="1073741823" source="RegEx: Parsed from RegExOut1" type="V_WString" />
+          </RecordInfo>
+        </MetaInfo>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxSelect" />
+    </Node>
+    <Node ToolID="15">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.BrowseV2.BrowseV2">
+        <Position x="2454" y="90" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <TempFile>C:\Users\BBoorsma\AppData\Local\Temp\Engine_24216_fe1c82750271415db0f1eb1205092ba5_\Engine_16024_24107bd6a5564013bab1596571f7a28d_.yxdb</TempFile>
+          <TempFileDataProfiling />
+          <Layout>
+            <ViewMode>Single</ViewMode>
+            <ViewSize value="100" />
+            <View1>
+              <DefaultTab>Profile</DefaultTab>
+              <Hints>
+                <Table />
+              </Hints>
+            </View1>
+            <View2 />
+          </Layout>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxBrowseV2" />
+    </Node>
+    <Node ToolID="18">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.CrossTab.CrossTab">
+        <Position x="822" y="90" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <GroupFields>
+            <Field field="dashboard_num" />
+          </GroupFields>
+          <HeaderField field="Name" />
+          <DataField field="JSON_ValueString" />
+          <Methods>
+            <Method method="First" />
+            <Separator>,</Separator>
+            <FieldSize value="2048" />
+          </Methods>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+        <MetaInfo connection="Output">
+          <RecordInfo>
+            <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" source="CrossTab:Group:First:" type="Byte" />
+            <Field name="DashboardHeight" size="1073741823" source="CrossTab:Header:Name:DashboardHeight:First:JSONParse: " type="V_WString" />
+            <Field name="DashboardName" size="1073741823" source="CrossTab:Header:Name:DashboardName:First:JSONParse: " type="V_WString" />
+            <Field name="DashboardWidth" size="1073741823" source="CrossTab:Header:Name:DashboardWidth:First:JSONParse: " type="V_WString" />
+          </RecordInfo>
+          <SortInfo>
+            <Field field="dashboard_num" order="Asc" />
+          </SortInfo>
+        </MetaInfo>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxCrossTab" />
+    </Node>
+    <Node ToolID="20">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.CrossTab.CrossTab">
+        <Position x="1302" y="234" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <GroupFields>
+            <Field field="dashboard_num" />
+            <Field field="devicelayout_num" />
+          </GroupFields>
+          <HeaderField field="Name" />
+          <DataField field="JSON_ValueString" />
+          <Methods>
+            <Method method="First" />
+            <Separator>,</Separator>
+            <FieldSize value="2048" />
+          </Methods>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+        <MetaInfo connection="Output">
+          <RecordInfo>
+            <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" source="CrossTab:Group:First:" type="Byte" />
+            <Field description="RegEx: Parsed from RegExOut1" name="devicelayout_num" source="CrossTab:Group:First:" type="Byte" />
+            <Field name="LayoutHeight" size="1073741823" source="CrossTab:Header:Name:LayoutHeight:First:JSONParse: " type="V_WString" />
+            <Field name="LayoutName" size="1073741823" source="CrossTab:Header:Name:LayoutName:First:JSONParse: " type="V_WString" />
+          </RecordInfo>
+          <SortInfo>
+            <Field field="dashboard_num" order="Asc" />
+            <Field field="devicelayout_num" order="Asc" />
+          </SortInfo>
+        </MetaInfo>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxCrossTab" />
+    </Node>
+    <Node ToolID="21">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.Join.Join">
+        <Position x="1590" y="90" />
+      </GuiSettings>
+      <Properties>
+        <Configuration joinByRecordPos="False">
+          <JoinInfo connection="Left">
+            <Field field="dashboard_num" />
+          </JoinInfo>
+          <JoinInfo connection="Right">
+            <Field field="dashboard_num" />
+          </JoinInfo>
+          <SelectConfiguration>
+            <Configuration outputConnection="Join">
+              <OrderChanged value="False" />
+              <CommaDecimal value="False" />
+              <SelectFields>
+                <SelectField field="Right_dashboard_num" selected="False" input="Right_" />
+                <SelectField field="*Unknown" selected="True" />
+              </SelectFields>
+            </Configuration>
+          </SelectConfiguration>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+        <MetaInfo connection="Left">
+          <RecordInfo>
+            <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" source="CrossTab:Group:First:" type="Byte" />
+            <Field name="DashboardHeight" size="1073741823" source="CrossTab:Header:Name:DashboardHeight:First:JSONParse: " type="V_WString" />
+            <Field name="DashboardName" size="1073741823" source="CrossTab:Header:Name:DashboardName:First:JSONParse: " type="V_WString" />
+            <Field name="DashboardWidth" size="1073741823" source="CrossTab:Header:Name:DashboardWidth:First:JSONParse: " type="V_WString" />
+          </RecordInfo>
+          <SortInfo noProgress="True">
+            <Field field="dashboard_num" />
+          </SortInfo>
+        </MetaInfo>
+        <MetaInfo connection="Join">
+          <RecordInfo>
+            <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" source="CrossTab:Group:First:" type="Byte" />
+            <Field name="DashboardHeight" size="1073741823" source="CrossTab:Header:Name:DashboardHeight:First:JSONParse: " type="V_WString" />
+            <Field name="DashboardName" size="1073741823" source="CrossTab:Header:Name:DashboardName:First:JSONParse: " type="V_WString" />
+            <Field name="DashboardWidth" size="1073741823" source="CrossTab:Header:Name:DashboardWidth:First:JSONParse: " type="V_WString" />
+            <Field description="RegEx: Parsed from RegExOut1" name="devicelayout_num" source="Summarize: GroupBy - devicelayout_num" type="Byte" />
+            <Field name="LayoutName" size="7" source="TextInput:" type="String" />
+            <Field name="LayoutHeight" size="1073741823" source="CrossTab:Header:Name:LayoutHeight:First:JSONParse: " type="V_WString" />
+          </RecordInfo>
+          <SortInfo>
+            <Field field="dashboard_num" order="" />
+          </SortInfo>
+        </MetaInfo>
+        <MetaInfo connection="Right">
+          <RecordInfo>
+            <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" source="Summarize: GroupBy - dashboard_num" type="Byte" />
+            <Field description="RegEx: Parsed from RegExOut1" name="devicelayout_num" source="Summarize: GroupBy - devicelayout_num" type="Byte" />
+            <Field name="LayoutName" size="7" source="TextInput:" type="String" />
+            <Field name="LayoutHeight" size="1073741823" source="CrossTab:Header:Name:LayoutHeight:First:JSONParse: " type="V_WString" />
+          </RecordInfo>
+          <SortInfo noProgress="True">
+            <Field field="dashboard_num" />
+          </SortInfo>
+        </MetaInfo>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxJoin" />
+    </Node>
+    <Node ToolID="22">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.Formula.Formula">
+        <Position x="1686" y="90" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <FormulaFields>
+            <FormulaField expression="'&quot;'+[LayoutName]+'&quot;: '+IIF(!IsNull([LayoutHeight]), [LayoutHeight], [DashboardHeight])" field="json" size="1073741823" type="V_WString" enabled="true" />
+          </FormulaFields>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText>json = '"'+[LayoutName]+'": '+IIF(!IsNull([LayoutHeight]), [LayoutHeight], [Dash...</DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+        <MetaInfo connection="Output">
+          <RecordInfo>
+            <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" source="CrossTab:Group:First:" type="Byte" />
+            <Field name="DashboardHeight" size="1073741823" source="CrossTab:Header:Name:DashboardHeight:First:JSONParse: " type="V_WString" />
+            <Field name="DashboardName" size="1073741823" source="CrossTab:Header:Name:DashboardName:First:JSONParse: " type="V_WString" />
+            <Field name="DashboardWidth" size="1073741823" source="CrossTab:Header:Name:DashboardWidth:First:JSONParse: " type="V_WString" />
+            <Field description="RegEx: Parsed from RegExOut1" name="devicelayout_num" source="Summarize: GroupBy - devicelayout_num" type="Byte" />
+            <Field name="LayoutName" size="7" source="TextInput:" type="String" />
+            <Field name="LayoutHeight" size="1073741823" source="CrossTab:Header:Name:LayoutHeight:First:JSONParse: " type="V_WString" />
+            <Field name="json" size="1073741823" source="Formula: '&quot;'+[LayoutName]+'&quot;: '+IIF(!IsNull([LayoutHeight]), [LayoutHeight], [DashboardHeight])" type="V_WString" />
+          </RecordInfo>
+          <SortInfo>
+            <Field field="dashboard_num" order="" />
+          </SortInfo>
+        </MetaInfo>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxFormula" />
+    </Node>
+    <Node ToolID="24">
+      <GuiSettings Plugin="AlteryxSpatialPluginsGui.Summarize.Summarize">
+        <Position x="1782" y="90" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <SummarizeFields>
+            <SummarizeField field="DashboardName" action="GroupBy" rename="DashboardName" />
+            <SummarizeField field="json" action="Concat" rename="json">
+              <Concat_Start>{</Concat_Start>
+              <Separator>,</Separator>
+              <Concat_End>}</Concat_End>
+            </SummarizeField>
+          </SummarizeFields>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+        <MetaInfo connection="Output">
+          <RecordInfo>
+            <Field name="DashboardName" size="1073741823" source="Summarize: GroupBy - DashboardName" type="V_WString" />
+            <Field name="json" size="1073741823" source="Summarize: Concat - json" type="V_WString" />
+          </RecordInfo>
+          <SortInfo>
+            <Field field="DashboardName" order="Asc" />
+          </SortInfo>
+        </MetaInfo>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxSpatialPluginsEngine.dll" EngineDllEntryPoint="AlteryxSummarize" />
+    </Node>
+    <Node ToolID="25">
+      <GuiSettings Plugin="AlteryxSpatialPluginsGui.Summarize.Summarize">
+        <Position x="2166" y="90" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <SummarizeFields>
+            <SummarizeField field="json" action="Concat" rename="json">
+              <Concat_Start>[</Concat_Start>
+              <Separator>,</Separator>
+              <Concat_End>]</Concat_End>
+            </SummarizeField>
+          </SummarizeFields>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+        <MetaInfo connection="Output">
+          <RecordInfo>
+            <Field name="json" size="1073741823" source="Summarize: Concat - json" type="V_WString" />
+          </RecordInfo>
+        </MetaInfo>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxSpatialPluginsEngine.dll" EngineDllEntryPoint="AlteryxSummarize" />
+    </Node>
+    <Node ToolID="26">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.Formula.Formula">
+        <Position x="2070" y="90" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <FormulaFields>
+            <FormulaField expression="'{&quot;name&quot;:&quot;'+REGEX_Replace([DashboardName],&quot;\s&quot;,&quot;&quot;)+'&quot;,&quot;caption&quot;:&quot;'+[_caption]+'&quot;,&quot;heights&quot;:{&quot;D&quot;:'+[Desktop]+',&quot;T&quot;:'+[Tablet]+',&quot;P&quot;:'+[Phone]+'}}'" field="json" size="1073741823" type="V_WString" enabled="true" />
+          </FormulaFields>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText>json = '{"name":"'+REGEX_Replace([DashboardName],"\s","")+'","caption":"'+[_capt...</DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+        <MetaInfo connection="Output">
+          <RecordInfo>
+            <Field name="DashboardName" size="1073741823" source="CrossTab:Header:Name:DashboardName:First:JSONParse: " type="V_WString" />
+            <Field name="Desktop" size="1073741823" source="Formula: IIF(!IsNull([_CurrentField_]), [_CurrentField_], [DashboardHeight])" type="V_WString" />
+            <Field name="Phone" size="1073741823" source="Formula: IIF(!IsNull([_CurrentField_]), [_CurrentField_], [DashboardHeight])" type="V_WString" />
+            <Field name="Tablet" size="1073741823" source="Formula: IIF(!IsNull([_CurrentField_]), [_CurrentField_], [DashboardHeight])" type="V_WString" />
+            <Field description="RegEx: Parsed from RegExOut1" name="dashboard_num" size="1073741823" source="CrossTab:Group:First:" type="V_WString" />
+            <Field name="_caption" size="1073741823" source="CrossTab:Header:RegExOut2:@caption:First:JSONParse: " type="V_WString" />
+            <Field name="_captured_sheet" size="1073741823" source="CrossTab:Header:RegExOut2:@captured-sheet:First:JSONParse: " type="V_WString" />
+            <Field name="_id" size="1073741823" source="CrossTab:Header:RegExOut2:@id:First:JSONParse: " type="V_WString" />
+            <Field name="json" size="1073741823" source="Formula: '{&quot;name&quot;:&quot;'+REGEX_Replace([DashboardName],&quot;\s&quot;,&quot;&quot;)+'&quot;,&quot;caption&quot;:&quot;'+[_caption]+'&quot;,&quot;heights&quot;:{&quot;D&quot;:'+[Desktop]+',&quot;T&quot;:'+[Tablet]+',&quot;P&quot;:'+[Phone]+'}}'" type="V_WString" />
+          </RecordInfo>
+        </MetaInfo>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxFormula" />
+    </Node>
+    <Node ToolID="16">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.Formula.Formula">
+        <Position x="726" y="90" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <FormulaFields>
+            <FormulaField expression="Switch([Name],[Name],&#xA;&quot;@name&quot;,&quot;DashboardName&quot;,&#xA;&quot;size.@maxheight&quot;,&quot;DashboardHeight&quot;,&#xA;&quot;size.@maxwidth&quot;,&quot;DashboardWidth&quot;)" field="Name" size="1073741823" type="V_WString" enabled="true" />
+          </FormulaFields>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText>Name = Switch([Name],[Name],
+"@name","DashboardName",
+"size.@maxheight","Dashboa...</DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+        <MetaInfo connection="Output">
+          <RecordInfo>
+            <Field name="JSON_ValueString" size="1073741823" source="JSONParse: " type="V_WString" />
+            <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" source="RegEx: Parsed from JSON_Name" type="Byte" />
+            <Field description="RegEx: Parsed from JSON_Name" name="Name" size="1073741823" source="Formula: Switch([Name],[Name],&#xA;&quot;@name&quot;,&quot;DashboardName&quot;,&#xA;&quot;size.@maxheight&quot;,&quot;DashboardHeight&quot;,&#xA;&quot;size.@maxwidth&quot;,&quot;DashboardWidth&quot;)" type="V_WString" />
+          </RecordInfo>
+        </MetaInfo>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxFormula" />
+    </Node>
+    <Node ToolID="19">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.Formula.Formula">
+        <Position x="1206" y="234" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <FormulaFields>
+            <FormulaField expression="Switch([Name],[Name],&#xA;&quot;@name&quot;,&quot;LayoutName&quot;,&#xA;&quot;size.@maxheight&quot;,&quot;LayoutHeight&quot;)" field="Name" size="1073741823" type="V_WString" enabled="true" />
+          </FormulaFields>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText>Name = Switch([Name],[Name],
+"@name","LayoutName",
+"size.@maxheight","LayoutHeig...</DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+        <MetaInfo connection="Output">
+          <RecordInfo>
+            <Field name="JSON_ValueString" size="1073741823" source="JSONParse: " type="V_WString" />
+            <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" source="RegEx: Parsed from JSON_Name" type="Byte" />
+            <Field description="RegEx: Parsed from RegExOut1" name="devicelayout_num" source="RegEx: Parsed from RegExOut1" type="Byte" />
+            <Field description="RegEx: Parsed from RegExOut1" name="Name" size="1073741823" source="Formula: Switch([Name],[Name],&#xA;&quot;@name&quot;,&quot;LayoutName&quot;,&#xA;&quot;size.@maxheight&quot;,&quot;LayoutHeight&quot;)" type="V_WString" />
+          </RecordInfo>
+        </MetaInfo>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxFormula" />
+    </Node>
+    <Node ToolID="27">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.Filter.Filter">
+        <Position x="726" y="498" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <Expression>[RegExOut1] = "@type" AND [JSON_ValueString] = "storyboard"</Expression>
+          <Mode>Custom</Mode>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText>[RegExOut1] = "@type" AND [JSON_ValueString] = "storyboard"</DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+        <MetaInfo connection="True">
+          <RecordInfo>
+            <Field name="JSON_Name" size="1073741823" source="JSONParse: " type="V_WString" />
+            <Field name="JSON_ValueString" size="1073741823" source="JSONParse: " type="V_WString" />
+            <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
+            <Field description="RegEx: Parsed from JSON_Name" name="RegExOut1" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
+          </RecordInfo>
+        </MetaInfo>
+        <MetaInfo connection="False">
+          <RecordInfo>
+            <Field name="JSON_Name" size="1073741823" source="JSONParse: " type="V_WString" />
+            <Field name="JSON_ValueString" size="1073741823" source="JSONParse: " type="V_WString" />
+            <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
+            <Field description="RegEx: Parsed from JSON_Name" name="RegExOut1" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
+          </RecordInfo>
+        </MetaInfo>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxFilter" />
+    </Node>
+    <Node ToolID="28">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.Join.Join">
+        <Position x="822" y="498" />
+      </GuiSettings>
+      <Properties>
+        <Configuration joinByRecordPos="False">
+          <JoinInfo connection="Left">
+            <Field field="dashboard_num" />
+          </JoinInfo>
+          <JoinInfo connection="Right">
+            <Field field="dashboard_num" />
+          </JoinInfo>
+          <SelectConfiguration>
+            <Configuration outputConnection="Join">
+              <OrderChanged value="False" />
+              <CommaDecimal value="False" />
+              <SelectFields>
+                <SelectField field="Left_JSON_Name" selected="False" input="Left_" />
+                <SelectField field="Left_JSON_ValueString" selected="False" input="Left_" />
+                <SelectField field="Left_dashboard_num" selected="False" input="Left_" />
+                <SelectField field="Left_RegExOut1" selected="False" input="Left_" />
+                <SelectField field="Right_JSON_Name" selected="False" input="Right_" />
+                <SelectField field="Right_dashboard_num" selected="False" input="Right_" />
+                <SelectField field="*Unknown" selected="True" />
+              </SelectFields>
+            </Configuration>
+          </SelectConfiguration>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+        <MetaInfo connection="Left">
+          <RecordInfo>
+            <Field name="JSON_Name" size="1073741823" source="JSONParse: " type="V_WString" />
+            <Field name="JSON_ValueString" size="1073741823" source="JSONParse: " type="V_WString" />
+            <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
+            <Field description="RegEx: Parsed from JSON_Name" name="RegExOut1" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
+          </RecordInfo>
+          <SortInfo noProgress="True">
+            <Field field="dashboard_num" />
+          </SortInfo>
+        </MetaInfo>
+        <MetaInfo connection="Join">
+          <RecordInfo>
+            <Field name="JSON_ValueString" size="1073741823" source="JSONParse: " type="V_WString" />
+            <Field description="RegEx: Parsed from JSON_Name" name="RegExOut1" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
+          </RecordInfo>
+        </MetaInfo>
+        <MetaInfo connection="Right">
+          <RecordInfo>
+            <Field name="JSON_Name" size="1073741823" source="JSONParse: " type="V_WString" />
+            <Field name="JSON_ValueString" size="1073741823" source="JSONParse: " type="V_WString" />
+            <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
+            <Field description="RegEx: Parsed from JSON_Name" name="RegExOut1" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
+          </RecordInfo>
+          <SortInfo noProgress="True">
+            <Field field="dashboard_num" />
+          </SortInfo>
+        </MetaInfo>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxJoin" />
+    </Node>
+    <Node ToolID="29">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.BrowseV2.BrowseV2">
+        <Position x="1206" y="498" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <TempFile>C:\Users\BBoorsma\AppData\Local\Temp\Engine_24216_fe1c82750271415db0f1eb1205092ba5_\Engine_16024_f1560a85d9ef4ec0981332dc126e77c6_.yxdb</TempFile>
+          <TempFileDataProfiling />
+          <Layout>
+            <ViewMode>Single</ViewMode>
+            <ViewSize value="100" />
+            <View1>
+              <DefaultTab>Profile</DefaultTab>
+              <Hints>
+                <Table />
+              </Hints>
+            </View1>
+            <View2 />
+          </Layout>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxBrowseV2" />
+    </Node>
+    <Node ToolID="30">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.Filter.Filter">
+        <Position x="918" y="498" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <Expression>StartsWith([RegExOut1], "zones.zone.zone.zone.1.flipboard.story-points.story-point.")</Expression>
+          <Mode>Custom</Mode>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText>StartsWith([RegExOut1], "zones.zone.zone.zone.1.flipboard.story-points.story-poi...</DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+        <MetaInfo connection="True">
+          <RecordInfo>
+            <Field name="JSON_ValueString" size="1073741823" source="JSONParse: " type="V_WString" />
+            <Field description="RegEx: Parsed from JSON_Name" name="RegExOut1" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
+          </RecordInfo>
+        </MetaInfo>
+        <MetaInfo connection="False">
+          <RecordInfo>
+            <Field name="JSON_ValueString" size="1073741823" source="JSONParse: " type="V_WString" />
+            <Field description="RegEx: Parsed from JSON_Name" name="RegExOut1" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
+          </RecordInfo>
+        </MetaInfo>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxFilter" />
+    </Node>
+    <Node ToolID="31">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.RegEx.RegEx">
+        <Position x="1014" y="498" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <Field>RegExOut1</Field>
+          <RegExExpression value="zones\.zone\.zone\.zone\.1\.flipboard\.story-points\.story-point\.(\d+)\.(.*)" />
+          <CaseInsensitve value="True" />
+          <Method>ParseComplex</Method>
+          <Replace expression="">
+            <CopyUnmatched value="True" />
+          </Replace>
+          <ParseSimple>
+            <SplitToRows value="False" />
+            <RootName>RegExOut1</RootName>
+            <NumFields value="3" />
+            <ErrorHandling>Warn</ErrorHandling>
+          </ParseSimple>
+          <ParseComplex>
+            <Field field="dashboard_num" type="V_WString" size="1073741823" />
+            <Field field="RegExOut2" type="V_WString" size="1073741823" />
+          </ParseComplex>
+          <Match>
+            <Field>JSON_ValueString_Matched</Field>
+            <ErrorUnmatched value="False" />
+          </Match>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+        <MetaInfo connection="Output">
+          <RecordInfo>
+            <Field name="JSON_ValueString" size="1073741823" source="JSONParse: " type="V_WString" />
+            <Field description="RegEx: Parsed from JSON_Name" name="RegExOut1" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
+            <Field description="RegEx: Parsed from RegExOut1" name="dashboard_num" size="1073741823" source="RegEx: Parsed from RegExOut1" type="V_WString" />
+            <Field description="RegEx: Parsed from RegExOut1" name="RegExOut2" size="1073741823" source="RegEx: Parsed from RegExOut1" type="V_WString" />
+          </RecordInfo>
+        </MetaInfo>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxRegEx" />
+    </Node>
+    <Node ToolID="32">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.CrossTab.CrossTab">
+        <Position x="1110" y="498" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <GroupFields>
+            <Field field="dashboard_num" />
+          </GroupFields>
+          <HeaderField field="RegExOut2" />
+          <DataField field="JSON_ValueString" />
+          <Methods>
+            <Method method="First" />
+            <Separator>,</Separator>
+            <FieldSize value="2048" />
+          </Methods>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+        <MetaInfo connection="Output">
+          <RecordInfo>
+            <Field description="RegEx: Parsed from RegExOut1" name="dashboard_num" size="1073741823" source="CrossTab:Group:First:" type="V_WString" />
+            <Field name="_caption" size="1073741823" source="CrossTab:Header:RegExOut2:@caption:First:JSONParse: " type="V_WString" />
+            <Field name="_captured_sheet" size="1073741823" source="CrossTab:Header:RegExOut2:@captured-sheet:First:JSONParse: " type="V_WString" />
+            <Field name="_id" size="1073741823" source="CrossTab:Header:RegExOut2:@id:First:JSONParse: " type="V_WString" />
+          </RecordInfo>
+          <SortInfo>
+            <Field field="dashboard_num" order="Asc" />
+          </SortInfo>
+        </MetaInfo>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxCrossTab" />
+    </Node>
+    <Node ToolID="33">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.Join.Join">
+        <Position x="1878" y="90" />
+      </GuiSettings>
+      <Properties>
+        <Configuration joinByRecordPos="False">
+          <JoinInfo connection="Left">
+            <Field field="DashboardName" />
+          </JoinInfo>
+          <JoinInfo connection="Right">
+            <Field field="_captured_sheet" />
+          </JoinInfo>
+          <SelectConfiguration>
+            <Configuration outputConnection="Join">
+              <OrderChanged value="False" />
+              <CommaDecimal value="False" />
+              <SelectFields>
+                <SelectField field="Left_dashboard_num" selected="False" input="Left_" />
+                <SelectField field="Left_DashboardHeight" selected="False" input="Left_" />
+                <SelectField field="Left_DashboardWidth" selected="False" input="Left_" />
+                <SelectField field="*Unknown" selected="True" />
+              </SelectFields>
+            </Configuration>
+          </SelectConfiguration>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+        <MetaInfo connection="Left">
+          <RecordInfo>
+            <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" source="CrossTab:Group:First:" type="Byte" />
+            <Field name="DashboardHeight" size="1073741823" source="CrossTab:Header:Name:DashboardHeight:First:JSONParse: " type="V_WString" />
+            <Field name="DashboardName" size="1073741823" source="CrossTab:Header:Name:DashboardName:First:JSONParse: " type="V_WString" />
+            <Field name="DashboardWidth" size="1073741823" source="CrossTab:Header:Name:DashboardWidth:First:JSONParse: " type="V_WString" />
+            <Field name="Desktop" size="1073741823" source="Formula: IIF(!IsNull([_CurrentField_]), [_CurrentField_], [DashboardHeight])" type="V_WString" />
+            <Field name="Phone" size="1073741823" source="Formula: IIF(!IsNull([_CurrentField_]), [_CurrentField_], [DashboardHeight])" type="V_WString" />
+            <Field name="Tablet" size="1073741823" source="Formula: IIF(!IsNull([_CurrentField_]), [_CurrentField_], [DashboardHeight])" type="V_WString" />
+          </RecordInfo>
+          <SortInfo noProgress="True">
+            <Field field="DashboardName" />
+          </SortInfo>
+        </MetaInfo>
+        <MetaInfo connection="Join">
+          <RecordInfo>
+            <Field name="DashboardName" size="1073741823" source="CrossTab:Header:Name:DashboardName:First:JSONParse: " type="V_WString" />
+            <Field name="Desktop" size="1073741823" source="Formula: IIF(!IsNull([_CurrentField_]), [_CurrentField_], [DashboardHeight])" type="V_WString" />
+            <Field name="Phone" size="1073741823" source="Formula: IIF(!IsNull([_CurrentField_]), [_CurrentField_], [DashboardHeight])" type="V_WString" />
+            <Field name="Tablet" size="1073741823" source="Formula: IIF(!IsNull([_CurrentField_]), [_CurrentField_], [DashboardHeight])" type="V_WString" />
+            <Field description="RegEx: Parsed from RegExOut1" name="dashboard_num" size="1073741823" source="CrossTab:Group:First:" type="V_WString" />
+            <Field name="_caption" size="1073741823" source="CrossTab:Header:RegExOut2:@caption:First:JSONParse: " type="V_WString" />
+            <Field name="_captured_sheet" size="1073741823" source="CrossTab:Header:RegExOut2:@captured-sheet:First:JSONParse: " type="V_WString" />
+            <Field name="_id" size="1073741823" source="CrossTab:Header:RegExOut2:@id:First:JSONParse: " type="V_WString" />
+          </RecordInfo>
+          <SortInfo>
+            <Field field="DashboardName" order="" />
+          </SortInfo>
+        </MetaInfo>
+        <MetaInfo connection="Right">
+          <RecordInfo>
+            <Field description="RegEx: Parsed from RegExOut1" name="dashboard_num" size="1073741823" source="CrossTab:Group:First:" type="V_WString" />
+            <Field name="_caption" size="1073741823" source="CrossTab:Header:RegExOut2:@caption:First:JSONParse: " type="V_WString" />
+            <Field name="_captured_sheet" size="1073741823" source="CrossTab:Header:RegExOut2:@captured-sheet:First:JSONParse: " type="V_WString" />
+            <Field name="_id" size="1073741823" source="CrossTab:Header:RegExOut2:@id:First:JSONParse: " type="V_WString" />
+          </RecordInfo>
+          <SortInfo noProgress="True">
+            <Field field="_captured_sheet" />
+          </SortInfo>
+        </MetaInfo>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxJoin" />
+    </Node>
+    <Node ToolID="34">
+      <GuiSettings Plugin="AlteryxGuiToolkit.Questions.Tab.Tab">
+        <Position x="0" y="0" width="59" height="59" />
+      </GuiSettings>
+      <Properties>
+        <Configuration />
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+    </Node>
+    <Node ToolID="35">
+      <GuiSettings Plugin="AlteryxGuiToolkit.Questions.FileBrowse.FileBrowse">
+        <Position x="54" y="54" width="59" height="59" />
+      </GuiSettings>
+      <Properties>
+        <Configuration />
+        <Annotation DisplayMode="0">
+          <Name />
+          <AnnotationText>File Browse (35)</AnnotationText>
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+    </Node>
+    <Node ToolID="36">
+      <GuiSettings Plugin="AlteryxGuiToolkit.Action.Action">
+        <Position x="54" y="138" width="59" height="59" />
+      </GuiSettings>
+      <Properties>
+        <Configuration />
+        <Annotation DisplayMode="0">
+          <Name />
+          <AnnotationText>Update Value</AnnotationText>
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+    </Node>
+    <Node ToolID="37">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.AlteryxSelect.AlteryxSelect">
+        <Position x="630" y="354" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <OrderChanged value="False" />
+          <CommaDecimal value="False" />
+          <SelectFields>
+            <SelectField field="devicelayout_num" selected="False" />
+            <SelectField field="RegExOut2" selected="False" />
+            <SelectField field="*Unknown" selected="True" />
+          </SelectFields>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+        <MetaInfo connection="Output">
+          <RecordInfo>
+            <Field name="JSON_Name" size="1073741823" source="JSONParse: " type="V_WString" />
+            <Field name="JSON_ValueString" size="1073741823" source="JSONParse: " type="V_WString" />
+            <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
+            <Field description="RegEx: Parsed from JSON_Name" name="RegExOut1" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
+          </RecordInfo>
+        </MetaInfo>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxSelect" />
+    </Node>
+    <Node ToolID="40">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.Union.Union">
+        <Position x="1014" y="234" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <ByName_ErrorMode>Warning</ByName_ErrorMode>
+          <ByName_OutputMode>All</ByName_OutputMode>
+          <Mode>ByName</Mode>
+          <SetOutputOrder value="False" />
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+        <MetaInfo connection="Output">
+          <RecordInfo>
+            <Field name="JSON_Name" size="1073741823" source="JSONParse: " type="V_WString" />
+            <Field name="JSON_ValueString" size="1073741823" source="JSONParse: " type="V_WString" />
+            <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
+            <Field description="RegEx: Parsed from JSON_Name" name="RegExOut1" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
+            <Field description="RegEx: Parsed from RegExOut1" name="devicelayout_num" size="1073741823" source="RegEx: Parsed from RegExOut1" type="V_WString" />
+            <Field description="RegEx: Parsed from RegExOut1" name="RegExOut2" size="1073741823" source="RegEx: Parsed from RegExOut1" type="V_WString" />
+          </RecordInfo>
+        </MetaInfo>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxUnion" />
+    </Node>
+    <Node ToolID="45">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.Filter.Filter">
+        <Position x="822" y="234" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <Mode>Simple</Mode>
+          <Simple>
+            <Operator>IsNotNull</Operator>
+            <Field>RegExOut2</Field>
+            <Operands>
+              <IgnoreTimeInDateTime>True</IgnoreTimeInDateTime>
+              <DateType>fixed</DateType>
+              <PeriodDate>2026-12-03 11:03:43</PeriodDate>
+              <PeriodType>
+              </PeriodType>
+              <PeriodCount>0</PeriodCount>
+              <StartDate>2026-12-03 11:03:43</StartDate>
+              <EndDate>2026-12-03 11:03:43</EndDate>
+              <Operand>
+              </Operand>
+            </Operands>
+          </Simple>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText>!IsNull([RegExOut2])</DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+        <MetaInfo connection="True">
+          <RecordInfo>
+            <Field name="JSON_Name" size="1073741823" source="JSONParse: " type="V_WString" />
+            <Field name="JSON_ValueString" size="1073741823" source="JSONParse: " type="V_WString" />
+            <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
+            <Field description="RegEx: Parsed from JSON_Name" name="RegExOut1" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
+            <Field description="RegEx: Parsed from RegExOut1" name="devicelayout_num" size="1073741823" source="RegEx: Parsed from RegExOut1" type="V_WString" />
+            <Field description="RegEx: Parsed from RegExOut1" name="RegExOut2" size="1073741823" source="RegEx: Parsed from RegExOut1" type="V_WString" />
+          </RecordInfo>
+        </MetaInfo>
+        <MetaInfo connection="False">
+          <RecordInfo>
+            <Field name="JSON_Name" size="1073741823" source="JSONParse: " type="V_WString" />
+            <Field name="JSON_ValueString" size="1073741823" source="JSONParse: " type="V_WString" />
+            <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
+            <Field description="RegEx: Parsed from JSON_Name" name="RegExOut1" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
+            <Field description="RegEx: Parsed from RegExOut1" name="devicelayout_num" size="1073741823" source="RegEx: Parsed from RegExOut1" type="V_WString" />
+            <Field description="RegEx: Parsed from RegExOut1" name="RegExOut2" size="1073741823" source="RegEx: Parsed from RegExOut1" type="V_WString" />
+          </RecordInfo>
+        </MetaInfo>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxFilter" />
+    </Node>
+    <Node ToolID="46">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.Filter.Filter">
+        <Position x="822" y="354" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <Mode>Simple</Mode>
+          <Simple>
+            <Operator>IsNotNull</Operator>
+            <Field>RegExOut2</Field>
+            <Operands>
+              <IgnoreTimeInDateTime>True</IgnoreTimeInDateTime>
+              <DateType>fixed</DateType>
+              <PeriodDate>2026-12-03 11:03:58</PeriodDate>
+              <PeriodType>
+              </PeriodType>
+              <PeriodCount>0</PeriodCount>
+              <StartDate>2026-12-03 11:03:58</StartDate>
+              <EndDate>2026-12-03 11:03:58</EndDate>
+              <Operand>
+              </Operand>
+            </Operands>
+          </Simple>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText>!IsNull([RegExOut2])</DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+        <MetaInfo connection="True">
+          <RecordInfo>
+            <Field name="JSON_Name" size="1073741823" source="JSONParse: " type="V_WString" />
+            <Field name="JSON_ValueString" size="1073741823" source="JSONParse: " type="V_WString" />
+            <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
+            <Field description="RegEx: Parsed from JSON_Name" name="RegExOut1" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
+            <Field description="RegEx: Parsed from RegExOut1" name="RegExOut2" size="1073741823" source="RegEx: Parsed from RegExOut1" type="V_WString" />
+          </RecordInfo>
+        </MetaInfo>
+        <MetaInfo connection="False">
+          <RecordInfo>
+            <Field name="JSON_Name" size="1073741823" source="JSONParse: " type="V_WString" />
+            <Field name="JSON_ValueString" size="1073741823" source="JSONParse: " type="V_WString" />
+            <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
+            <Field description="RegEx: Parsed from JSON_Name" name="RegExOut1" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
+            <Field description="RegEx: Parsed from RegExOut1" name="RegExOut2" size="1073741823" source="RegEx: Parsed from RegExOut1" type="V_WString" />
+          </RecordInfo>
+        </MetaInfo>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxFilter" />
+    </Node>
+    <Node ToolID="47">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.Filter.Filter">
+        <Position x="1014" y="558" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <Expression>[RegExOut1] IN ("size.@minwidth","size.@minheight")</Expression>
+          <Mode>Custom</Mode>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText>[RegExOut1] IN ("size.@minwidth","size.@minheight")</DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+        <MetaInfo connection="True">
+          <RecordInfo>
+            <Field name="JSON_ValueString" size="1073741823" source="JSONParse: " type="V_WString" />
+            <Field description="RegEx: Parsed from JSON_Name" name="RegExOut1" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
+          </RecordInfo>
+        </MetaInfo>
+        <MetaInfo connection="False">
+          <RecordInfo>
+            <Field name="JSON_ValueString" size="1073741823" source="JSONParse: " type="V_WString" />
+            <Field description="RegEx: Parsed from JSON_Name" name="RegExOut1" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
+          </RecordInfo>
+        </MetaInfo>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxFilter" />
+    </Node>
+    <Node ToolID="48">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.CrossTab.CrossTab">
+        <Position x="1206" y="558" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <GroupFields />
+          <HeaderField field="RegExOut1" />
+          <DataField field="JSON_ValueString" />
+          <Methods>
+            <Method method="First" />
+            <Separator>,</Separator>
+            <FieldSize value="2048" />
+          </Methods>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+        <MetaInfo connection="Output">
+          <RecordInfo>
+            <Field name="StoryHeight" size="1073741823" source="CrossTab:Header:RegExOut1:StoryHeight:First:JSONParse: " type="V_WString" />
+            <Field name="StoryWidth" size="1073741823" source="CrossTab:Header:RegExOut1:StoryWidth:First:JSONParse: " type="V_WString" />
+          </RecordInfo>
+          <SortInfo>
+          </SortInfo>
+        </MetaInfo>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxCrossTab" />
+    </Node>
+    <Node ToolID="49">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.Formula.Formula">
+        <Position x="1110" y="558" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <FormulaFields>
+            <FormulaField expression="Switch([RegExOut1],Null(),&#xA;&quot;size.@minwidth&quot;,&quot;StoryWidth&quot;,&#xA;&quot;size.@minheight&quot;,&quot;StoryHeight&quot;)" field="RegExOut1" size="1073741823" type="V_WString" enabled="true" />
+          </FormulaFields>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText>RegExOut1 = Switch([RegExOut1],Null(),
+"size.@minwidth","StoryWidth",
+"size.@min...</DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+        <MetaInfo connection="Output">
+          <RecordInfo>
+            <Field name="JSON_ValueString" size="1073741823" source="JSONParse: " type="V_WString" />
+            <Field description="RegEx: Parsed from JSON_Name" name="RegExOut1" size="1073741823" source="Formula: Switch([RegExOut1],Null(),&#xA;&quot;size.@minwidth&quot;,&quot;StoryWidth&quot;,&#xA;&quot;size.@minheight&quot;,&quot;StoryHeight&quot;)" type="V_WString" />
+          </RecordInfo>
+        </MetaInfo>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxFormula" />
+    </Node>
+    <Node ToolID="50">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.Join.Join">
+        <Position x="2262" y="90" />
+      </GuiSettings>
+      <Properties>
+        <Configuration joinByRecordPos="True">
+          <SelectConfiguration>
+            <Configuration outputConnection="Join">
+              <OrderChanged value="False" />
+              <CommaDecimal value="False" />
+              <SelectFields>
+                <SelectField field="*Unknown" selected="True" />
+              </SelectFields>
+            </Configuration>
+          </SelectConfiguration>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+        <MetaInfo connection="Left">
+          <RecordInfo>
+            <Field name="json" size="1073741823" source="Summarize: Concat - json" type="V_WString" />
+          </RecordInfo>
+        </MetaInfo>
+        <MetaInfo connection="Join">
+          <RecordInfo>
+            <Field name="json" size="1073741823" source="Summarize: Concat - json" type="V_WString" />
+            <Field name="StoryHeight" size="1073741823" source="CrossTab:Header:RegExOut1:StoryHeight:First:JSONParse: " type="V_WString" />
+            <Field name="StoryWidth" size="1073741823" source="CrossTab:Header:RegExOut1:StoryWidth:First:JSONParse: " type="V_WString" />
+          </RecordInfo>
+        </MetaInfo>
+        <MetaInfo connection="Right">
+          <RecordInfo>
+            <Field name="StoryHeight" size="1073741823" source="CrossTab:Header:RegExOut1:StoryHeight:First:JSONParse: " type="V_WString" />
+            <Field name="StoryWidth" size="1073741823" source="CrossTab:Header:RegExOut1:StoryWidth:First:JSONParse: " type="V_WString" />
+          </RecordInfo>
+        </MetaInfo>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxJoin" />
+    </Node>
+    <Node ToolID="51">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.Formula.Formula">
+        <Position x="2358" y="90" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <FormulaFields>
+            <FormulaField expression="'{storyWidth:'+[StoryWidth]+', dashboards: '+[json]+'}'" field="json" size="1073741823" type="V_WString" enabled="true" />
+          </FormulaFields>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText><![CDATA[json = '{storyWidth:'+[StoryWidth]+', dashboards: '+[json]+'}'
+]]></DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+        <MetaInfo connection="Output">
+          <RecordInfo>
+            <Field name="json" size="1073741823" source="Formula: '{storyWidth:'+[StoryWidth]+', dashboards: '+[json]+'}'" type="V_WString" />
+            <Field name="StoryHeight" size="1073741823" source="CrossTab:Header:RegExOut1:StoryHeight:First:JSONParse: " type="V_WString" />
+            <Field name="StoryWidth" size="1073741823" source="CrossTab:Header:RegExOut1:StoryWidth:First:JSONParse: " type="V_WString" />
+          </RecordInfo>
+        </MetaInfo>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxFormula" />
+    </Node>
+    <Node ToolID="52">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.Sort.Sort">
+        <Position x="1974" y="90" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <SortInfo locale="1033">
+            <Field field="dashboard_num" order="Ascending" />
+          </SortInfo>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText>dashboard_num - Ascending</DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+        <MetaInfo connection="Output">
+          <RecordInfo>
+            <Field name="DashboardName" size="1073741823" source="CrossTab:Header:Name:DashboardName:First:JSONParse: " type="V_WString" />
+            <Field name="Desktop" size="1073741823" source="Formula: IIF(!IsNull([_CurrentField_]), [_CurrentField_], [DashboardHeight])" type="V_WString" />
+            <Field name="Phone" size="1073741823" source="Formula: IIF(!IsNull([_CurrentField_]), [_CurrentField_], [DashboardHeight])" type="V_WString" />
+            <Field name="Tablet" size="1073741823" source="Formula: IIF(!IsNull([_CurrentField_]), [_CurrentField_], [DashboardHeight])" type="V_WString" />
+            <Field description="RegEx: Parsed from RegExOut1" name="dashboard_num" size="1073741823" source="CrossTab:Group:First:" type="V_WString" />
+            <Field name="_caption" size="1073741823" source="CrossTab:Header:RegExOut2:@caption:First:JSONParse: " type="V_WString" />
+            <Field name="_captured_sheet" size="1073741823" source="CrossTab:Header:RegExOut2:@captured-sheet:First:JSONParse: " type="V_WString" />
+            <Field name="_id" size="1073741823" source="CrossTab:Header:RegExOut2:@id:First:JSONParse: " type="V_WString" />
+          </RecordInfo>
+        </MetaInfo>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxSort" />
+    </Node>
+    <Node ToolID="53">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.CrossTab.CrossTab">
+        <Position x="1494" y="294" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <GroupFields>
+            <Field field="dashboard_num" />
+          </GroupFields>
+          <HeaderField field="LayoutName" />
+          <DataField field="LayoutHeight" />
+          <Methods>
+            <Method method="First" />
+            <Separator>,</Separator>
+            <FieldSize value="2048" />
+          </Methods>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+        <MetaInfo connection="Output">
+          <RecordInfo>
+            <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" source="CrossTab:Group:First:" type="Byte" />
+            <Field name="Desktop" size="1073741823" source="CrossTab:Header:LayoutName:Desktop:First:CrossTab:Header:Name:LayoutHeight:First:JSONParse: " type="V_WString" />
+            <Field name="Phone" size="1073741823" source="CrossTab:Header:LayoutName:Phone:First:CrossTab:Header:Name:LayoutHeight:First:JSONParse: " type="V_WString" />
+            <Field name="Tablet" size="1073741823" source="CrossTab:Header:LayoutName:Tablet:First:CrossTab:Header:Name:LayoutHeight:First:JSONParse: " type="V_WString" />
+          </RecordInfo>
+          <SortInfo>
+            <Field field="dashboard_num" order="Asc" />
+          </SortInfo>
+        </MetaInfo>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxCrossTab" />
+    </Node>
+    <Node ToolID="55">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.MultiFieldFormula.MultiFieldFormula">
+        <Position x="1686" y="294" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <FieldType>Text</FieldType>
+          <Fields orderChanged="False">
+            <Field name="Desktop" />
+            <Field name="Phone" />
+            <Field name="Tablet" />
+            <Field name="DashboardHeight" selected="False" />
+            <Field name="DashboardName" selected="False" />
+            <Field name="DashboardWidth" selected="False" />
+            <Field name="*Unknown" selected="False" />
+          </Fields>
+          <CopyOutput value="False" />
+          <Expression>IIF(!IsNull([_CurrentField_]), [_CurrentField_], [DashboardHeight])</Expression>
+          <ChangeFieldType value="False" />
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText>IIF(!IsNull([_CurrentField_]), [_CurrentField_], [DashboardHe...</DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+        <MetaInfo connection="Output">
+          <RecordInfo>
+            <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" source="CrossTab:Group:First:" type="Byte" />
+            <Field name="DashboardHeight" size="1073741823" source="CrossTab:Header:Name:DashboardHeight:First:JSONParse: " type="V_WString" />
+            <Field name="DashboardName" size="1073741823" source="CrossTab:Header:Name:DashboardName:First:JSONParse: " type="V_WString" />
+            <Field name="DashboardWidth" size="1073741823" source="CrossTab:Header:Name:DashboardWidth:First:JSONParse: " type="V_WString" />
+            <Field name="Desktop" size="1073741823" source="Formula: IIF(!IsNull([_CurrentField_]), [_CurrentField_], [DashboardHeight])" type="V_WString" />
+            <Field name="Phone" size="1073741823" source="Formula: IIF(!IsNull([_CurrentField_]), [_CurrentField_], [DashboardHeight])" type="V_WString" />
+            <Field name="Tablet" size="1073741823" source="Formula: IIF(!IsNull([_CurrentField_]), [_CurrentField_], [DashboardHeight])" type="V_WString" />
+          </RecordInfo>
+          <SortInfo>
+            <Field field="dashboard_num" order="" />
+          </SortInfo>
+        </MetaInfo>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxMultiFieldFormula" />
+    </Node>
+    <Node ToolID="38">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.RegEx.RegEx">
+        <Position x="726" y="354" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <Field>RegExOut1</Field>
+          <RegExExpression value="^devicelayouts\.devicelayout\.(.*)$" />
+          <CaseInsensitve value="True" />
+          <Method>ParseComplex</Method>
+          <Replace expression="">
+            <CopyUnmatched value="True" />
+          </Replace>
+          <ParseSimple>
+            <SplitToRows value="False" />
+            <RootName>RegExOut1</RootName>
+            <NumFields value="3" />
+            <ErrorHandling>Warn</ErrorHandling>
+          </ParseSimple>
+          <ParseComplex>
+            <Field field="RegExOut2" type="V_WString" size="1073741823" />
+          </ParseComplex>
+          <Match>
+            <Field>JSON_Name_Matched</Field>
+            <ErrorUnmatched value="False" />
+          </Match>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+        <MetaInfo connection="Output">
+          <RecordInfo>
+            <Field name="JSON_Name" size="1073741823" source="JSONParse: " type="V_WString" />
+            <Field name="JSON_ValueString" size="1073741823" source="JSONParse: " type="V_WString" />
+            <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
+            <Field description="RegEx: Parsed from JSON_Name" name="RegExOut1" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
+            <Field description="RegEx: Parsed from RegExOut1" name="RegExOut2" size="1073741823" source="RegEx: Parsed from RegExOut1" type="V_WString" />
+          </RecordInfo>
+        </MetaInfo>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxRegEx" />
+    </Node>
+    <Node ToolID="39">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.Filter.Filter">
+        <Position x="918" y="354" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <Expression>[RegExOut2] IN ("@name","size.@maxheight")</Expression>
+          <Mode>Custom</Mode>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText>[RegExOut2] IN ("@name","size.@maxheight")</DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+        <MetaInfo connection="True">
+          <RecordInfo>
+            <Field name="JSON_Name" size="1073741823" source="JSONParse: " type="V_WString" />
+            <Field name="JSON_ValueString" size="1073741823" source="JSONParse: " type="V_WString" />
+            <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
+            <Field description="RegEx: Parsed from JSON_Name" name="RegExOut1" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
+            <Field description="RegEx: Parsed from RegExOut1" name="RegExOut2" size="1073741823" source="RegEx: Parsed from RegExOut1" type="V_WString" />
+          </RecordInfo>
+        </MetaInfo>
+        <MetaInfo connection="False">
+          <RecordInfo>
+            <Field name="JSON_Name" size="1073741823" source="JSONParse: " type="V_WString" />
+            <Field name="JSON_ValueString" size="1073741823" source="JSONParse: " type="V_WString" />
+            <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
+            <Field description="RegEx: Parsed from JSON_Name" name="RegExOut1" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
+            <Field description="RegEx: Parsed from RegExOut1" name="RegExOut2" size="1073741823" source="RegEx: Parsed from RegExOut1" type="V_WString" />
+          </RecordInfo>
+        </MetaInfo>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxFilter" />
+    </Node>
+    <Node ToolID="41">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.TextInput.TextInput">
+        <Position x="1110" y="174" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <NumRows value="3" />
+          <Fields>
+            <Field name="LayoutName" />
+          </Fields>
+          <Data>
+            <r>
+              <c>Desktop</c>
+            </r>
+            <r>
+              <c>Tablet</c>
+            </r>
+            <r>
+              <c>Phone</c>
+            </r>
+          </Data>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+        <MetaInfo connection="Output">
+          <RecordInfo>
+            <Field name="LayoutName" size="7" source="TextInput:" type="String" />
+          </RecordInfo>
+        </MetaInfo>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxTextInput" />
+    </Node>
+    <Node ToolID="42">
+      <GuiSettings Plugin="AlteryxSpatialPluginsGui.Summarize.Summarize">
+        <Position x="1206" y="114" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <SummarizeFields>
+            <SummarizeField field="dashboard_num" action="GroupBy" rename="dashboard_num" />
+            <SummarizeField field="devicelayout_num" action="GroupBy" rename="devicelayout_num" />
+          </SummarizeFields>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+        <MetaInfo connection="Output">
+          <RecordInfo>
+            <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" source="Summarize: GroupBy - dashboard_num" type="Byte" />
+            <Field description="RegEx: Parsed from RegExOut1" name="devicelayout_num" source="Summarize: GroupBy - devicelayout_num" type="Byte" />
+          </RecordInfo>
+          <SortInfo>
+            <Field field="dashboard_num" order="Asc" />
+            <Field field="devicelayout_num" order="Asc" />
+          </SortInfo>
+        </MetaInfo>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxSpatialPluginsEngine.dll" EngineDllEntryPoint="AlteryxSummarize" />
+    </Node>
+    <Node ToolID="43">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.AppendFields.AppendFields">
+        <Position x="1302" y="114" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <CartesianMode>Error</CartesianMode>
+          <SelectConfiguration>
+            <Configuration outputConnection="Output">
+              <OrderChanged value="False" />
+              <CommaDecimal value="False" />
+              <SelectFields>
+                <SelectField field="*Unknown" selected="True" />
+              </SelectFields>
+            </Configuration>
+          </SelectConfiguration>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+        <MetaInfo connection="Output">
+          <RecordInfo>
+            <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" source="Summarize: GroupBy - dashboard_num" type="Byte" />
+            <Field description="RegEx: Parsed from RegExOut1" name="devicelayout_num" source="Summarize: GroupBy - devicelayout_num" type="Byte" />
+            <Field name="LayoutName" size="7" source="TextInput:" type="String" />
+          </RecordInfo>
+        </MetaInfo>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxAppendFields" />
+    </Node>
+    <Node ToolID="44">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.JoinMultiple.JoinMultiple">
+        <Position x="1398" y="234" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <JoinByRecPos value="False" />
+          <JoinFields>
+            <JoinInfo connection="#1">
+              <Field field="dashboard_num" />
+              <Field field="devicelayout_num" />
+              <Field field="LayoutName" />
+            </JoinInfo>
+            <JoinInfo connection="#2">
+              <Field field="dashboard_num" />
+              <Field field="devicelayout_num" />
+              <Field field="LayoutName" />
+            </JoinInfo>
+          </JoinFields>
+          <CartesianMode>Error</CartesianMode>
+          <OutputJoinOnly value="False" />
+          <SelectConfiguration>
+            <Configuration outputConnection="Output">
+              <OrderChanged value="False" />
+              <CommaDecimal value="False" />
+              <SelectFields>
+                <SelectField field="Input_#2_dashboard_num" selected="False" />
+                <SelectField field="Input_#2_devicelayout_num" selected="False" />
+                <SelectField field="Input_#2_LayoutName" selected="False" />
+                <SelectField field="*Unknown" selected="True" />
+              </SelectFields>
+            </Configuration>
+          </SelectConfiguration>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+        <MetaInfo connection="Output">
+          <RecordInfo>
+            <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" source="Summarize: GroupBy - dashboard_num" type="Byte" />
+            <Field description="RegEx: Parsed from RegExOut1" name="devicelayout_num" source="Summarize: GroupBy - devicelayout_num" type="Byte" />
+            <Field name="LayoutName" size="7" source="TextInput:" type="String" />
+            <Field name="LayoutHeight" size="1073741823" source="CrossTab:Header:Name:LayoutHeight:First:JSONParse: " type="V_WString" />
+          </RecordInfo>
+          <SortInfo>
+            <Field field="dashboard_num" order="" />
+            <Field field="devicelayout_num" order="" />
+            <Field field="LayoutName" order="" />
+          </SortInfo>
+        </MetaInfo>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxJoinMultiple" />
+    </Node>
+    <Node ToolID="54">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.Join.Join">
+        <Position x="1590" y="294" />
+      </GuiSettings>
+      <Properties>
+        <Configuration joinByRecordPos="False">
+          <JoinInfo connection="Left">
+            <Field field="dashboard_num" />
+          </JoinInfo>
+          <JoinInfo connection="Right">
+            <Field field="dashboard_num" />
+          </JoinInfo>
+          <SelectConfiguration>
+            <Configuration outputConnection="Join">
+              <OrderChanged value="False" />
+              <CommaDecimal value="False" />
+              <SelectFields>
+                <SelectField field="Right_dashboard_num" selected="False" input="Right_" />
+                <SelectField field="*Unknown" selected="True" />
+              </SelectFields>
+            </Configuration>
+          </SelectConfiguration>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+        <MetaInfo connection="Left">
+          <RecordInfo>
+            <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" source="CrossTab:Group:First:" type="Byte" />
+            <Field name="DashboardHeight" size="1073741823" source="CrossTab:Header:Name:DashboardHeight:First:JSONParse: " type="V_WString" />
+            <Field name="DashboardName" size="1073741823" source="CrossTab:Header:Name:DashboardName:First:JSONParse: " type="V_WString" />
+            <Field name="DashboardWidth" size="1073741823" source="CrossTab:Header:Name:DashboardWidth:First:JSONParse: " type="V_WString" />
+          </RecordInfo>
+          <SortInfo noProgress="True">
+            <Field field="dashboard_num" />
+          </SortInfo>
+        </MetaInfo>
+        <MetaInfo connection="Join">
+          <RecordInfo>
+            <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" source="CrossTab:Group:First:" type="Byte" />
+            <Field name="DashboardHeight" size="1073741823" source="CrossTab:Header:Name:DashboardHeight:First:JSONParse: " type="V_WString" />
+            <Field name="DashboardName" size="1073741823" source="CrossTab:Header:Name:DashboardName:First:JSONParse: " type="V_WString" />
+            <Field name="DashboardWidth" size="1073741823" source="CrossTab:Header:Name:DashboardWidth:First:JSONParse: " type="V_WString" />
+            <Field name="Desktop" size="1073741823" source="CrossTab:Header:LayoutName:Desktop:First:CrossTab:Header:Name:LayoutHeight:First:JSONParse: " type="V_WString" />
+            <Field name="Phone" size="1073741823" source="CrossTab:Header:LayoutName:Phone:First:CrossTab:Header:Name:LayoutHeight:First:JSONParse: " type="V_WString" />
+            <Field name="Tablet" size="1073741823" source="CrossTab:Header:LayoutName:Tablet:First:CrossTab:Header:Name:LayoutHeight:First:JSONParse: " type="V_WString" />
+          </RecordInfo>
+          <SortInfo>
+            <Field field="dashboard_num" order="" />
+          </SortInfo>
+        </MetaInfo>
+        <MetaInfo connection="Right">
+          <RecordInfo>
+            <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" source="CrossTab:Group:First:" type="Byte" />
+            <Field name="Desktop" size="1073741823" source="CrossTab:Header:LayoutName:Desktop:First:CrossTab:Header:Name:LayoutHeight:First:JSONParse: " type="V_WString" />
+            <Field name="Phone" size="1073741823" source="CrossTab:Header:LayoutName:Phone:First:CrossTab:Header:Name:LayoutHeight:First:JSONParse: " type="V_WString" />
+            <Field name="Tablet" size="1073741823" source="CrossTab:Header:LayoutName:Tablet:First:CrossTab:Header:Name:LayoutHeight:First:JSONParse: " type="V_WString" />
+          </RecordInfo>
+          <SortInfo noProgress="True">
+            <Field field="dashboard_num" />
+          </SortInfo>
+        </MetaInfo>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxJoin" />
+    </Node>
+  </Nodes>
+  <Connections>
+    <Connection>
+      <Origin ToolID="1" Connection="Output" />
+      <Destination ToolID="2" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="2" Connection="Output" />
+      <Destination ToolID="3" Connection="Input1" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="3" Connection="Output3" />
+      <Destination ToolID="5" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="5" Connection="True" />
+      <Destination ToolID="6" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="6" Connection="Output" />
+      <Destination ToolID="7" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="7" Connection="False" />
+      <Destination ToolID="8" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="7" Connection="True" />
+      <Destination ToolID="12" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="8" Connection="True" />
+      <Destination ToolID="10" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="8" Connection="False" />
+      <Destination ToolID="27" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="10" Connection="Output" />
+      <Destination ToolID="45" Connection="Input" />
+    </Connection>
+    <Connection name="#1">
+      <Origin ToolID="11" Connection="True" />
+      <Destination ToolID="40" Connection="Input" />
+    </Connection>
+    <Connection name="#2">
+      <Origin ToolID="39" Connection="True" />
+      <Destination ToolID="40" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="12" Connection="Output" />
+      <Destination ToolID="16" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="13" Connection="Output" />
+      <Destination ToolID="19" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="13" Connection="Output" />
+      <Destination ToolID="42" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="18" Connection="Output" />
+      <Destination ToolID="4" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="18" Connection="Output" />
+      <Destination ToolID="21" Connection="Left" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="44" Connection="Output" />
+      <Destination ToolID="21" Connection="Right" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="18" Connection="Output" />
+      <Destination ToolID="54" Connection="Left" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="53" Connection="Output" />
+      <Destination ToolID="54" Connection="Right" />
+    </Connection>
+    <Connection name="#2">
+      <Origin ToolID="20" Connection="Output" />
+      <Destination ToolID="44" Connection="Input" />
+    </Connection>
+    <Connection name="#1">
+      <Origin ToolID="43" Connection="Output" />
+      <Destination ToolID="44" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="21" Connection="Join" />
+      <Destination ToolID="22" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="22" Connection="Output" />
+      <Destination ToolID="24" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="25" Connection="Output" />
+      <Destination ToolID="50" Connection="Left" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="48" Connection="Output" />
+      <Destination ToolID="50" Connection="Right" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="26" Connection="Output" />
+      <Destination ToolID="25" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="16" Connection="Output" />
+      <Destination ToolID="18" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="19" Connection="Output" />
+      <Destination ToolID="20" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="27" Connection="True" />
+      <Destination ToolID="28" Connection="Left" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="27" Connection="False" />
+      <Destination ToolID="28" Connection="Right" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="28" Connection="Join" />
+      <Destination ToolID="30" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="30" Connection="True" />
+      <Destination ToolID="31" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="30" Connection="False" />
+      <Destination ToolID="47" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="31" Connection="Output" />
+      <Destination ToolID="32" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="32" Connection="Output" />
+      <Destination ToolID="33" Connection="Right" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="55" Connection="Output" />
+      <Destination ToolID="33" Connection="Left" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="32" Connection="Output" />
+      <Destination ToolID="29" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="33" Connection="Join" />
+      <Destination ToolID="52" Connection="Input" />
+    </Connection>
+    <Connection name="#1">
+      <Origin ToolID="35" Connection="Question" />
+      <Destination ToolID="36" Connection="Question" />
+    </Connection>
+    <Connection name="#2">
+      <Origin ToolID="36" Connection="Action" />
+      <Destination ToolID="1" Connection="Action" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="37" Connection="Output" />
+      <Destination ToolID="38" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="40" Connection="Output" />
+      <Destination ToolID="13" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="45" Connection="True" />
+      <Destination ToolID="11" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="45" Connection="False" />
+      <Destination ToolID="37" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="46" Connection="True" />
+      <Destination ToolID="39" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="47" Connection="True" />
+      <Destination ToolID="49" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="49" Connection="Output" />
+      <Destination ToolID="48" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="50" Connection="Join" />
+      <Destination ToolID="51" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="51" Connection="Output" />
+      <Destination ToolID="15" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="52" Connection="Output" />
+      <Destination ToolID="26" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="38" Connection="Output" />
+      <Destination ToolID="46" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="41" Connection="Output" />
+      <Destination ToolID="43" Connection="Source" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="42" Connection="Output" />
+      <Destination ToolID="43" Connection="Targets" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="44" Connection="Output" />
+      <Destination ToolID="9" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="44" Connection="Output" />
+      <Destination ToolID="53" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="54" Connection="Join" />
+      <Destination ToolID="55" Connection="Input" />
+    </Connection>
+  </Connections>
+  <Properties>
+    <Memory default="True" />
+    <GlobalRecordLimit value="0" />
+    <TempFiles default="True" />
+    <Annotation on="True" includeToolName="False" />
+    <ConvErrorLimit value="10" />
+    <ConvErrorLimit_Stop value="False" />
+    <CancelOnError value="False" />
+    <DisableBrowse value="False" />
+    <EnablePerformanceProfiling value="False" />
+    <DefaultTZ value="Local" />
+    <PredictiveToolsCodePage value="1252" />
+    <DisableAllOutput value="False" />
+    <ShowAllMacroMessages value="False" />
+    <ShowConnectionStatusIsOn value="True" />
+    <ShowConnectionStatusOnlyWhenRunning value="True" />
+    <ZoomLevel value="0" />
+    <LayoutType>Horizontal</LayoutType>
+    <IsTemplate value="False" />
+    <Constants>
+      <Constant>
+        <Namespace>Question</Namespace>
+        <Name>File Browse (35)</Name>
+        <Value />
+        <IsNumeric value="False" />
+      </Constant>
+    </Constants>
+    <MetaInfo>
+      <NameIsFileName value="True" />
+      <Name>embedcode_maken</Name>
+      <Description />
+      <RootToolName />
+      <ToolVersion />
+      <ToolInDb value="False" />
+      <CategoryName />
+      <SearchTags />
+      <Author />
+      <Company />
+      <Copyright />
+      <DescriptionLink actual="" displayed="" />
+      <Example>
+        <Description />
+        <File />
+      </Example>
+      <WorkflowId value="c66d272f-8a97-452e-b09e-b88cc70c8172" />
+      <Telemetry>
+        <PreviousWorkflowId value="1f46201f-0765-41c1-b15c-0e1e36969cf4" />
+        <OriginWorkflowId value="da8f057a-7a33-4fec-9384-acffb7fcb75b" />
+      </Telemetry>
+      <PlatformWorkflowId value="" />
+    </MetaInfo>
+    <Events>
+      <Enabled value="True" />
+    </Events>
+    <RuntimeProperties>
+      <Actions>
+        <NoCondition>
+          <Type>NoCondition</Type>
+          <Description>(Always Run)</Description>
+          <True>
+            <Action>
+              <Type>UpdateValue</Type>
+              <Description />
+              <ToolId value="36" />
+              <Mode>Simple</Mode>
+              <Variable />
+              <Replace value="False" />
+              <Destination>1/FileName</Destination>
+            </Action>
+          </True>
+        </NoCondition>
+      </Actions>
+      <Questions>
+        <Question>
+          <Type>Tab</Type>
+          <Description>Questions</Description>
+          <Name>Tab (34)</Name>
+          <ToolId value="34" />
+          <Questions>
+            <Question>
+              <Type>FileBrowse</Type>
+              <Description>Tableau Workbook</Description>
+              <Name>File Browse (35)</Name>
+              <ToolId value="35" />
+              <SaveAs value="False" />
+              <Mode>FileSpec</Mode>
+              <FileSpec>Tableau Workbooks (*.twb)|*.twb</FileSpec>
+            </Question>
+          </Questions>
+        </Question>
+      </Questions>
+      <ModuleType>Wizard</ModuleType>
+      <MacroCustomHelp value="False" />
+      <MacroDynamicOutputFields value="False" />
+      <MacroImageStd value="0" />
+      <MacroInputs />
+      <MacroOutputs />
+      <Wiz_CustomHelp value="False" />
+      <Wiz_CustomGraphic value="False" />
+      <Wiz_ShowOutput value="True" />
+      <Wiz_OpenOutputTools>
+        <Tool ToolId="15" Selected="True" />
+        <Tool ToolId="29" Selected="False" />
+        <Tool ToolId="4" Selected="False" />
+        <Tool ToolId="9" Selected="False" />
+        <Tool ToolId="3" Selected="False" />
+      </Wiz_OpenOutputTools>
+      <Wiz_OutputMessage />
+      <Wiz_NoOutputFilesMessage />
+      <Wiz_ChainRunWizard />
+    </RuntimeProperties>
+  </Properties>
+</AlteryxDocument>
