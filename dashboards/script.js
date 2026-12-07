@@ -27,7 +27,7 @@ function get_layout(dashboarddiv,config) {
 		dashboardwidth = `${dashboarddiv.offsetWidth}px`
 		device = 'P'
 	}
-	console.log(`${device == 'D' ? 'Desktop' : device == 'T' ? 'Tablet' : device = 'P' ? 'Phone' : null} gedetecteerd`)
+	console.log(`${device == 'D' ? 'Desktop' : device == 'T' ? 'Tablet' : device == 'P' ? 'Phone' : null} gedetecteerd`)
 }
 
 
