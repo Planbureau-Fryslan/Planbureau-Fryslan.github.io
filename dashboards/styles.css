@@ -1,11 +1,12 @@
 .storybuttonscontainer {
 	box-sizing: border-box;
 	width: 1000px;
-	overflow-x: scroll;
+	overflow-x: auto;
 }
 .storybuttons {
 	display: flex;
 	align-items: center;
+	margin: auto;
 }
 .storybutton {
 	box-sizing: border-box;
