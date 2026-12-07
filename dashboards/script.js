@@ -75,7 +75,7 @@ function load_storyboard(container,config) {
 		console.log('dashboard',dashboard)
 		let dashboardheight = dashboard.heights[device]
 		console.log(dashboard.name,dashboard.heights,dashboardheight)
-		if ((device == 'Desktop' || device == 'Tablet') && dashboardheight < 500) {
+		if ((device == 'D' || device == 'T') && dashboardheight < 500) {
 			// Ervoor zorgen dat het embedding-script van Tableau Public niet alsnog de Phone-layout geeft.
 			dashboardheight = 500
 		}
