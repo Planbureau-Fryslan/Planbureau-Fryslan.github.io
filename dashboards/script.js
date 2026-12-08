@@ -3,8 +3,8 @@ Gebruik:
 Bij eerste storyboard:
 	<link rel="stylesheet" type="text/css" href="https://planbureau-fryslan.github.io/dashboards/styles.css">
 	<script type="text/javascript" src="https://planbureau-fryslan.github.io/dashboards/script.js"></script>
-Bij alle storyboards:
-	<div id="dashboard_<unique_identifier>"></div>
+Bij alle storyboards (dit hele blok wordt gegeven door embedcode_maken.yxwz):
+	<div id="<unique_identifier>"></div>
 	<script>load_storyboard(unique_identifier,config)</script>
 */
 
@@ -37,6 +37,7 @@ function load_storyboard(container,config) {
 	config: een object met:
 		- workbookname: De naam van het workbook in Tableau Public
 		- storyWidth: de breedte (px) van het storyboard
+		- StoryButtonWidth (optioneel; standaard 150px): de breedte (px) van de knoppen van het storyboard
 		- dashboards: een array van objecten voor alle dashboards, waarbij elk object deze keys heeft:
 			- name: De naam van het dashboards (in Tableau)
 			- caption: Het label dat in de storyboardknop moet komen.
@@ -67,8 +68,9 @@ function load_storyboard(container,config) {
 		get_layout(dashboarddiv,config)
 	}
 
+	const StoryButtonWidth = config.StoryButtonWidth ? config.StoryButtonWidth : 150
 	const num_dashboards = config.dashboards.length
-	storybuttons.style.width = `${150*num_dashboards}px`
+	storybuttons.style.width = `${StoryButtonWidth * num_dashboards}px`
 	storybuttonscontainer.style.width = dashboardwidth;
 	
 	for (let dashboard of config.dashboards) {
@@ -79,7 +81,7 @@ function load_storyboard(container,config) {
 			// Ervoor zorgen dat het embedding-script van Tableau Public niet alsnog de Phone-layout geeft.
 			dashboardheight = 500
 		}
-		storybuttons.innerHTML += `<div class="storybutton" onclick="switch_view('${container}','${dashboard.name}')" id="button_${container}_${dashboard.name}">${dashboard.caption}</div>`
+		storybuttons.innerHTML += `<div class="storybutton" style="width: ${StoryButtonWidth}" onclick="switch_view('${container}','${dashboard.name}')" id="button_${container}_${dashboard.name}">${dashboard.caption}</div>`
 		content = `<div class='tableauContainer' id='tableau_${container}_${dashboard.name}'>
 				<div class='tableauPlaceholder' id='viz_${container}_${dashboard.name}' style='position: relative'>
 					<object class='tableauViz'  style='display:none;width:${dashboardwidth};height:${dashboardheight+27}px'>

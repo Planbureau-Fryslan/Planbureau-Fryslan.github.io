@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<AlteryxDocument yxmdVer="2026.4">
+<AlteryxDocument yxmdVer="2026.4" RunE2="T">
   <Nodes>
     <Node ToolID="1">
       <GuiSettings Plugin="AlteryxBasePluginsGui.BlobInput.BlobInput">
@@ -18,9 +18,6 @@
           <DefaultAnnotationText />
           <Left value="False" />
         </Annotation>
-        <Dependencies>
-          <Implicit />
-        </Dependencies>
         <MetaInfo connection="Output">
           <RecordInfo>
             <Field name="Blob" size="2147483647" source="BlobInput: " type="Blob" />
@@ -78,11 +75,11 @@
     </Node>
     <Node ToolID="4">
       <GuiSettings Plugin="AlteryxBasePluginsGui.BrowseV2.BrowseV2">
-        <Position x="918" y="138" />
+        <Position x="918" y="162" />
       </GuiSettings>
       <Properties>
         <Configuration>
-          <TempFile>C:\Users\BBoorsma\AppData\Local\Temp\Engine_55936_f659fcd708d541d0a3afd84ca8388d75_\Engine_16024_0e64f6ec03fd4a26aff18538eb03b9cb_.yxdb</TempFile>
+          <TempFile>C:\Users\BBoorsma\AppData\Local\Temp\Engine_92784_a5f760befa3a4442bc39f75766c05b6a_\Engine_92784_1488914ae8424795ab64d3b2fa3d69e3~.yxdb</TempFile>
           <TempFileDataProfiling />
           <Layout>
             <ViewMode>Single</ViewMode>
@@ -153,7 +150,7 @@
             <ErrorHandling>Warn</ErrorHandling>
           </ParseSimple>
           <ParseComplex>
-            <Field field="dashboard_num" type="V_WString" size="1073741823" />
+            <Field field="dashboard_num" type="Byte" size="1" />
             <Field field="RegExOut1" type="V_WString" size="1073741823" />
           </ParseComplex>
           <Match>
@@ -168,9 +165,9 @@
         </Annotation>
         <MetaInfo connection="Output">
           <RecordInfo>
-            <Field name="JSON_Name" size="1073741823" source="JSONParse: " type="V_WString" />
-            <Field name="JSON_ValueString" size="1073741823" source="JSONParse: " type="V_WString" />
-            <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
+            <Field name="JSON_Name" size="1073741823" source="JSON_Parse" type="V_WString" />
+            <Field name="JSON_ValueString" size="1073741823" source="JSON_Parse" type="V_WString" />
+            <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" source="RegEx: Parsed from JSON_Name" type="Byte" />
             <Field description="RegEx: Parsed from JSON_Name" name="RegExOut1" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
           </RecordInfo>
         </MetaInfo>
@@ -183,27 +180,27 @@
       </GuiSettings>
       <Properties>
         <Configuration>
-          <Expression>[RegExOut1] IN ("@name","size.@maxheight","size.@maxwidth")</Expression>
+          <Expression>[RegExOut1] IN ("@name","@type","size.@maxheight","size.@maxwidth")</Expression>
           <Mode>Custom</Mode>
         </Configuration>
         <Annotation DisplayMode="0">
           <Name />
-          <DefaultAnnotationText>[RegExOut1] IN ("@name","size.@maxheight","size.@maxwidth")</DefaultAnnotationText>
+          <DefaultAnnotationText>[RegExOut1] IN ("@name","@type","size.@maxheight","size.@maxwidth")</DefaultAnnotationText>
           <Left value="False" />
         </Annotation>
         <MetaInfo connection="True">
           <RecordInfo>
-            <Field name="JSON_Name" size="1073741823" source="JSONParse: " type="V_WString" />
-            <Field name="JSON_ValueString" size="1073741823" source="JSONParse: " type="V_WString" />
-            <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
+            <Field name="JSON_Name" size="1073741823" source="JSON_Parse" type="V_WString" />
+            <Field name="JSON_ValueString" size="1073741823" source="JSON_Parse" type="V_WString" />
+            <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" source="RegEx: Parsed from JSON_Name" type="Byte" />
             <Field description="RegEx: Parsed from JSON_Name" name="RegExOut1" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
           </RecordInfo>
         </MetaInfo>
         <MetaInfo connection="False">
           <RecordInfo>
-            <Field name="JSON_Name" size="1073741823" source="JSONParse: " type="V_WString" />
-            <Field name="JSON_ValueString" size="1073741823" source="JSONParse: " type="V_WString" />
-            <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
+            <Field name="JSON_Name" size="1073741823" source="JSON_Parse" type="V_WString" />
+            <Field name="JSON_ValueString" size="1073741823" source="JSON_Parse" type="V_WString" />
+            <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" source="RegEx: Parsed from JSON_Name" type="Byte" />
             <Field description="RegEx: Parsed from JSON_Name" name="RegExOut1" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
           </RecordInfo>
         </MetaInfo>
@@ -226,17 +223,17 @@
         </Annotation>
         <MetaInfo connection="True">
           <RecordInfo>
-            <Field name="JSON_Name" size="1073741823" source="JSONParse: " type="V_WString" />
-            <Field name="JSON_ValueString" size="1073741823" source="JSONParse: " type="V_WString" />
-            <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
+            <Field name="JSON_Name" size="1073741823" source="JSON_Parse" type="V_WString" />
+            <Field name="JSON_ValueString" size="1073741823" source="JSON_Parse" type="V_WString" />
+            <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" source="RegEx: Parsed from JSON_Name" type="Byte" />
             <Field description="RegEx: Parsed from JSON_Name" name="RegExOut1" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
           </RecordInfo>
         </MetaInfo>
         <MetaInfo connection="False">
           <RecordInfo>
-            <Field name="JSON_Name" size="1073741823" source="JSONParse: " type="V_WString" />
-            <Field name="JSON_ValueString" size="1073741823" source="JSONParse: " type="V_WString" />
-            <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
+            <Field name="JSON_Name" size="1073741823" source="JSON_Parse" type="V_WString" />
+            <Field name="JSON_ValueString" size="1073741823" source="JSON_Parse" type="V_WString" />
+            <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" source="RegEx: Parsed from JSON_Name" type="Byte" />
             <Field description="RegEx: Parsed from JSON_Name" name="RegExOut1" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
           </RecordInfo>
         </MetaInfo>
@@ -249,7 +246,7 @@
       </GuiSettings>
       <Properties>
         <Configuration>
-          <TempFile>C:\Users\BBoorsma\AppData\Local\Temp\Engine_55936_f659fcd708d541d0a3afd84ca8388d75_\Engine_16024_e8718cfc3aa4471a9f2c48569f66f9fe_.yxdb</TempFile>
+          <TempFile>C:\Users\BBoorsma\AppData\Local\Temp\Engine_92784_a5f760befa3a4442bc39f75766c05b6a_\Engine_92784_ac935135771f415dab20250f8656d6bc~.yxdb</TempFile>
           <TempFileDataProfiling />
           <Layout>
             <ViewMode>Single</ViewMode>
@@ -306,9 +303,9 @@
         </Annotation>
         <MetaInfo connection="Output">
           <RecordInfo>
-            <Field name="JSON_Name" size="1073741823" source="JSONParse: " type="V_WString" />
-            <Field name="JSON_ValueString" size="1073741823" source="JSONParse: " type="V_WString" />
-            <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
+            <Field name="JSON_Name" size="1073741823" source="JSON_Parse" type="V_WString" />
+            <Field name="JSON_ValueString" size="1073741823" source="JSON_Parse" type="V_WString" />
+            <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" source="RegEx: Parsed from JSON_Name" type="Byte" />
             <Field description="RegEx: Parsed from JSON_Name" name="RegExOut1" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
             <Field description="RegEx: Parsed from RegExOut1" name="devicelayout_num" size="1073741823" source="RegEx: Parsed from RegExOut1" type="V_WString" />
             <Field description="RegEx: Parsed from RegExOut1" name="RegExOut2" size="1073741823" source="RegEx: Parsed from RegExOut1" type="V_WString" />
@@ -333,9 +330,9 @@
         </Annotation>
         <MetaInfo connection="True">
           <RecordInfo>
-            <Field name="JSON_Name" size="1073741823" source="JSONParse: " type="V_WString" />
-            <Field name="JSON_ValueString" size="1073741823" source="JSONParse: " type="V_WString" />
-            <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
+            <Field name="JSON_Name" size="1073741823" source="JSON_Parse" type="V_WString" />
+            <Field name="JSON_ValueString" size="1073741823" source="JSON_Parse" type="V_WString" />
+            <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" source="RegEx: Parsed from JSON_Name" type="Byte" />
             <Field description="RegEx: Parsed from JSON_Name" name="RegExOut1" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
             <Field description="RegEx: Parsed from RegExOut1" name="devicelayout_num" size="1073741823" source="RegEx: Parsed from RegExOut1" type="V_WString" />
             <Field description="RegEx: Parsed from RegExOut1" name="RegExOut2" size="1073741823" source="RegEx: Parsed from RegExOut1" type="V_WString" />
@@ -343,9 +340,9 @@
         </MetaInfo>
         <MetaInfo connection="False">
           <RecordInfo>
-            <Field name="JSON_Name" size="1073741823" source="JSONParse: " type="V_WString" />
-            <Field name="JSON_ValueString" size="1073741823" source="JSONParse: " type="V_WString" />
-            <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
+            <Field name="JSON_Name" size="1073741823" source="JSON_Parse" type="V_WString" />
+            <Field name="JSON_ValueString" size="1073741823" source="JSON_Parse" type="V_WString" />
+            <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" source="RegEx: Parsed from JSON_Name" type="Byte" />
             <Field description="RegEx: Parsed from JSON_Name" name="RegExOut1" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
             <Field description="RegEx: Parsed from RegExOut1" name="devicelayout_num" size="1073741823" source="RegEx: Parsed from RegExOut1" type="V_WString" />
             <Field description="RegEx: Parsed from RegExOut1" name="RegExOut2" size="1073741823" source="RegEx: Parsed from RegExOut1" type="V_WString" />
@@ -423,7 +420,7 @@
       </GuiSettings>
       <Properties>
         <Configuration>
-          <TempFile>C:\Users\BBoorsma\AppData\Local\Temp\Engine_55936_f659fcd708d541d0a3afd84ca8388d75_\Engine_16024_d65db1614f0f4c8b89d5932d5dcce580_.yxdb</TempFile>
+          <TempFile>C:\Users\BBoorsma\AppData\Local\Temp\Engine_92784_a5f760befa3a4442bc39f75766c05b6a_\Engine_92784_cad2c723ad0c40eba16bb8d3f1a04c17~.yxdb</TempFile>
           <TempFileDataProfiling />
           <Layout>
             <ViewMode>Single</ViewMode>
@@ -470,13 +467,11 @@
         <MetaInfo connection="Output">
           <RecordInfo>
             <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" source="CrossTab:Group:First:" type="Byte" />
-            <Field name="DashboardHeight" size="1073741823" source="CrossTab:Header:Name:DashboardHeight:First:JSONParse: " type="V_WString" />
-            <Field name="DashboardName" size="1073741823" source="CrossTab:Header:Name:DashboardName:First:JSONParse: " type="V_WString" />
-            <Field name="DashboardWidth" size="1073741823" source="CrossTab:Header:Name:DashboardWidth:First:JSONParse: " type="V_WString" />
+            <Field name="_type" size="1073741823" source="CrossTab:Header:Name:@type:First:JSON_Parse" type="V_WString" />
+            <Field name="DashboardHeight" size="1073741823" source="CrossTab:Header:Name:DashboardHeight:First:JSON_Parse" type="V_WString" />
+            <Field name="DashboardName" size="1073741823" source="CrossTab:Header:Name:DashboardName:First:JSON_Parse" type="V_WString" />
+            <Field name="DashboardWidth" size="1073741823" source="CrossTab:Header:Name:DashboardWidth:First:JSON_Parse" type="V_WString" />
           </RecordInfo>
-          <SortInfo>
-            <Field field="dashboard_num" order="Asc" />
-          </SortInfo>
         </MetaInfo>
       </Properties>
       <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxCrossTab" />
@@ -563,14 +558,15 @@
         </Annotation>
         <MetaInfo connection="Output">
           <RecordInfo>
-            <Field name="DashboardName" size="1073741823" source="CrossTab:Header:Name:DashboardName:First:JSONParse: " type="V_WString" />
+            <Field name="_type" size="1073741823" source="CrossTab:Header:Name:@type:First:JSON_Parse" type="V_WString" />
+            <Field name="DashboardName" size="1073741823" source="CrossTab:Header:Name:DashboardName:First:JSON_Parse" type="V_WString" />
             <Field name="Desktop" size="1073741823" source="Formula: IIF(!IsNull([_CurrentField_]), [_CurrentField_], [DashboardHeight])" type="V_WString" />
             <Field name="Phone" size="1073741823" source="Formula: IIF(!IsNull([_CurrentField_]), [_CurrentField_], [DashboardHeight])" type="V_WString" />
             <Field name="Tablet" size="1073741823" source="Formula: IIF(!IsNull([_CurrentField_]), [_CurrentField_], [DashboardHeight])" type="V_WString" />
             <Field description="RegEx: Parsed from RegExOut1" name="dashboard_num" size="1073741823" source="CrossTab:Group:First:" type="V_WString" />
-            <Field name="_caption" size="1073741823" source="CrossTab:Header:RegExOut2:@caption:First:JSONParse: " type="V_WString" />
-            <Field name="_captured_sheet" size="1073741823" source="CrossTab:Header:RegExOut2:@captured-sheet:First:JSONParse: " type="V_WString" />
-            <Field name="_id" size="1073741823" source="CrossTab:Header:RegExOut2:@id:First:JSONParse: " type="V_WString" />
+            <Field name="_caption" size="1073741823" source="CrossTab:Header:RegExOut2:@caption:First:JSON_Parse" type="V_WString" />
+            <Field name="_captured_sheet" size="1073741823" source="CrossTab:Header:RegExOut2:@captured-sheet:First:JSON_Parse" type="V_WString" />
+            <Field name="_id" size="1073741823" source="CrossTab:Header:RegExOut2:@id:First:JSON_Parse" type="V_WString" />
             <Field name="json" size="1073741823" source="Formula: '{name:&quot;'+REGEX_Replace([DashboardName],&quot;[\s/]&quot;,&quot;&quot;)+'&quot;,caption:&quot;'+[_caption]+'&quot;,heights:{D:'+[Desktop]+',T:'+[Tablet]+',P:'+[Phone]+'}}'" type="V_WString" />
           </RecordInfo>
         </MetaInfo>
@@ -648,17 +644,17 @@
         </Annotation>
         <MetaInfo connection="True">
           <RecordInfo>
-            <Field name="JSON_Name" size="1073741823" source="JSONParse: " type="V_WString" />
-            <Field name="JSON_ValueString" size="1073741823" source="JSONParse: " type="V_WString" />
-            <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
+            <Field name="JSON_Name" size="1073741823" source="JSON_Parse" type="V_WString" />
+            <Field name="JSON_ValueString" size="1073741823" source="JSON_Parse" type="V_WString" />
+            <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" source="RegEx: Parsed from JSON_Name" type="Byte" />
             <Field description="RegEx: Parsed from JSON_Name" name="RegExOut1" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
           </RecordInfo>
         </MetaInfo>
         <MetaInfo connection="False">
           <RecordInfo>
-            <Field name="JSON_Name" size="1073741823" source="JSONParse: " type="V_WString" />
-            <Field name="JSON_ValueString" size="1073741823" source="JSONParse: " type="V_WString" />
-            <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
+            <Field name="JSON_Name" size="1073741823" source="JSON_Parse" type="V_WString" />
+            <Field name="JSON_ValueString" size="1073741823" source="JSON_Parse" type="V_WString" />
+            <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" source="RegEx: Parsed from JSON_Name" type="Byte" />
             <Field description="RegEx: Parsed from JSON_Name" name="RegExOut1" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
           </RecordInfo>
         </MetaInfo>
@@ -682,10 +678,11 @@
               <OrderChanged value="False" />
               <CommaDecimal value="False" />
               <SelectFields>
-                <SelectField field="Left_JSON_Name" selected="False" input="Left_" />
-                <SelectField field="Left_JSON_ValueString" selected="False" input="Left_" />
                 <SelectField field="Left_dashboard_num" selected="False" input="Left_" />
-                <SelectField field="Left_RegExOut1" selected="False" input="Left_" />
+                <SelectField field="Left__type" selected="False" input="Left_" />
+                <SelectField field="Left_DashboardHeight" selected="False" input="Left_" />
+                <SelectField field="Left_DashboardName" selected="True" rename="StoryName" input="Left_" />
+                <SelectField field="Left_DashboardWidth" selected="False" input="Left_" />
                 <SelectField field="Right_JSON_Name" selected="False" input="Right_" />
                 <SelectField field="Right_dashboard_num" selected="False" input="Right_" />
                 <SelectField field="*Unknown" selected="True" />
@@ -700,42 +697,38 @@
         </Annotation>
         <MetaInfo connection="Left">
           <RecordInfo>
-            <Field name="JSON_Name" size="1073741823" source="JSONParse: " type="V_WString" />
-            <Field name="JSON_ValueString" size="1073741823" source="JSONParse: " type="V_WString" />
-            <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
-            <Field description="RegEx: Parsed from JSON_Name" name="RegExOut1" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
+            <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" source="CrossTab:Group:First:" type="Byte" />
+            <Field name="_type" size="1073741823" source="CrossTab:Header:Name:@type:First:JSON_Parse" type="V_WString" />
+            <Field name="DashboardHeight" size="1073741823" source="CrossTab:Header:Name:DashboardHeight:First:JSON_Parse" type="V_WString" />
+            <Field name="DashboardName" size="1073741823" source="CrossTab:Header:Name:DashboardName:First:JSON_Parse" type="V_WString" />
+            <Field name="DashboardWidth" size="1073741823" source="CrossTab:Header:Name:DashboardWidth:First:JSON_Parse" type="V_WString" />
           </RecordInfo>
-          <SortInfo noProgress="True">
-            <Field field="dashboard_num" />
-          </SortInfo>
         </MetaInfo>
         <MetaInfo connection="Join">
           <RecordInfo>
-            <Field name="JSON_ValueString" size="1073741823" source="JSONParse: " type="V_WString" />
+            <Field name="StoryName" size="1073741823" source="CrossTab:Header:Name:DashboardName:First:JSON_Parse" type="V_WString" />
+            <Field name="JSON_ValueString" size="1073741823" source="JSON_Parse" type="V_WString" />
             <Field description="RegEx: Parsed from JSON_Name" name="RegExOut1" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
           </RecordInfo>
         </MetaInfo>
         <MetaInfo connection="Right">
           <RecordInfo>
-            <Field name="JSON_Name" size="1073741823" source="JSONParse: " type="V_WString" />
-            <Field name="JSON_ValueString" size="1073741823" source="JSONParse: " type="V_WString" />
-            <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
+            <Field name="JSON_Name" size="1073741823" source="JSON_Parse" type="V_WString" />
+            <Field name="JSON_ValueString" size="1073741823" source="JSON_Parse" type="V_WString" />
+            <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" source="RegEx: Parsed from JSON_Name" type="Byte" />
             <Field description="RegEx: Parsed from JSON_Name" name="RegExOut1" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
           </RecordInfo>
-          <SortInfo noProgress="True">
-            <Field field="dashboard_num" />
-          </SortInfo>
         </MetaInfo>
       </Properties>
       <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxJoin" />
     </Node>
     <Node ToolID="29">
       <GuiSettings Plugin="AlteryxBasePluginsGui.BrowseV2.BrowseV2">
-        <Position x="1206" y="462" />
+        <Position x="1206" y="402" />
       </GuiSettings>
       <Properties>
         <Configuration>
-          <TempFile>C:\Users\BBoorsma\AppData\Local\Temp\Engine_55936_f659fcd708d541d0a3afd84ca8388d75_\Engine_16024_026f19ac415642979d0c10b997df9d00_.yxdb</TempFile>
+          <TempFile>C:\Users\BBoorsma\AppData\Local\Temp\Engine_92784_a5f760befa3a4442bc39f75766c05b6a_\Engine_92784_0accebc18cb64b6a80d7d0a760072549~.yxdb</TempFile>
           <TempFileDataProfiling />
           <Layout>
             <ViewMode>Single</ViewMode>
@@ -757,38 +750,9 @@
       </Properties>
       <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxBrowseV2" />
     </Node>
-    <Node ToolID="30">
-      <GuiSettings Plugin="AlteryxBasePluginsGui.Filter.Filter">
-        <Position x="918" y="462" />
-      </GuiSettings>
-      <Properties>
-        <Configuration>
-          <Expression>StartsWith([RegExOut1], "zones.zone.zone.zone.1.flipboard.story-points.story-point.")</Expression>
-          <Mode>Custom</Mode>
-        </Configuration>
-        <Annotation DisplayMode="0">
-          <Name />
-          <DefaultAnnotationText>StartsWith([RegExOut1], "zones.zone.zone.zone.1.flipboard.story-points.story-poi...</DefaultAnnotationText>
-          <Left value="False" />
-        </Annotation>
-        <MetaInfo connection="True">
-          <RecordInfo>
-            <Field name="JSON_ValueString" size="1073741823" source="JSONParse: " type="V_WString" />
-            <Field description="RegEx: Parsed from JSON_Name" name="RegExOut1" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
-          </RecordInfo>
-        </MetaInfo>
-        <MetaInfo connection="False">
-          <RecordInfo>
-            <Field name="JSON_ValueString" size="1073741823" source="JSONParse: " type="V_WString" />
-            <Field description="RegEx: Parsed from JSON_Name" name="RegExOut1" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
-          </RecordInfo>
-        </MetaInfo>
-      </Properties>
-      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxFilter" />
-    </Node>
     <Node ToolID="31">
       <GuiSettings Plugin="AlteryxBasePluginsGui.RegEx.RegEx">
-        <Position x="1014" y="462" />
+        <Position x="1014" y="402" />
       </GuiSettings>
       <Properties>
         <Configuration>
@@ -821,7 +785,8 @@
         </Annotation>
         <MetaInfo connection="Output">
           <RecordInfo>
-            <Field name="JSON_ValueString" size="1073741823" source="JSONParse: " type="V_WString" />
+            <Field name="StoryName" size="1073741823" source="CrossTab:Header:Name:DashboardName:First:JSON_Parse" type="V_WString" />
+            <Field name="JSON_ValueString" size="1073741823" source="JSON_Parse" type="V_WString" />
             <Field description="RegEx: Parsed from JSON_Name" name="RegExOut1" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
             <Field description="RegEx: Parsed from RegExOut1" name="dashboard_num" size="1073741823" source="RegEx: Parsed from RegExOut1" type="V_WString" />
             <Field description="RegEx: Parsed from RegExOut1" name="RegExOut2" size="1073741823" source="RegEx: Parsed from RegExOut1" type="V_WString" />
@@ -832,11 +797,12 @@
     </Node>
     <Node ToolID="32">
       <GuiSettings Plugin="AlteryxBasePluginsGui.CrossTab.CrossTab">
-        <Position x="1110" y="462" />
+        <Position x="1110" y="402" />
       </GuiSettings>
       <Properties>
         <Configuration>
           <GroupFields>
+            <Field field="StoryName" />
             <Field field="dashboard_num" />
           </GroupFields>
           <HeaderField field="RegExOut2" />
@@ -855,13 +821,10 @@
         <MetaInfo connection="Output">
           <RecordInfo>
             <Field description="RegEx: Parsed from RegExOut1" name="dashboard_num" size="1073741823" source="CrossTab:Group:First:" type="V_WString" />
-            <Field name="_caption" size="1073741823" source="CrossTab:Header:RegExOut2:@caption:First:JSONParse: " type="V_WString" />
-            <Field name="_captured_sheet" size="1073741823" source="CrossTab:Header:RegExOut2:@captured-sheet:First:JSONParse: " type="V_WString" />
-            <Field name="_id" size="1073741823" source="CrossTab:Header:RegExOut2:@id:First:JSONParse: " type="V_WString" />
+            <Field name="_caption" size="1073741823" source="CrossTab:Header:RegExOut2:@caption:First:JSON_Parse" type="V_WString" />
+            <Field name="_captured_sheet" size="1073741823" source="CrossTab:Header:RegExOut2:@captured-sheet:First:JSON_Parse" type="V_WString" />
+            <Field name="_id" size="1073741823" source="CrossTab:Header:RegExOut2:@id:First:JSON_Parse" type="V_WString" />
           </RecordInfo>
-          <SortInfo>
-            <Field field="dashboard_num" order="Asc" />
-          </SortInfo>
         </MetaInfo>
       </Properties>
       <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxCrossTab" />
@@ -899,42 +862,35 @@
         <MetaInfo connection="Left">
           <RecordInfo>
             <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" source="CrossTab:Group:First:" type="Byte" />
-            <Field name="DashboardHeight" size="1073741823" source="CrossTab:Header:Name:DashboardHeight:First:JSONParse: " type="V_WString" />
-            <Field name="DashboardName" size="1073741823" source="CrossTab:Header:Name:DashboardName:First:JSONParse: " type="V_WString" />
-            <Field name="DashboardWidth" size="1073741823" source="CrossTab:Header:Name:DashboardWidth:First:JSONParse: " type="V_WString" />
+            <Field name="_type" size="1073741823" source="CrossTab:Header:Name:@type:First:JSON_Parse" type="V_WString" />
+            <Field name="DashboardHeight" size="1073741823" source="CrossTab:Header:Name:DashboardHeight:First:JSON_Parse" type="V_WString" />
+            <Field name="DashboardName" size="1073741823" source="CrossTab:Header:Name:DashboardName:First:JSON_Parse" type="V_WString" />
+            <Field name="DashboardWidth" size="1073741823" source="CrossTab:Header:Name:DashboardWidth:First:JSON_Parse" type="V_WString" />
             <Field name="Desktop" size="1073741823" source="Formula: IIF(!IsNull([_CurrentField_]), [_CurrentField_], [DashboardHeight])" type="V_WString" />
             <Field name="Phone" size="1073741823" source="Formula: IIF(!IsNull([_CurrentField_]), [_CurrentField_], [DashboardHeight])" type="V_WString" />
             <Field name="Tablet" size="1073741823" source="Formula: IIF(!IsNull([_CurrentField_]), [_CurrentField_], [DashboardHeight])" type="V_WString" />
           </RecordInfo>
-          <SortInfo noProgress="True">
-            <Field field="DashboardName" />
-          </SortInfo>
         </MetaInfo>
         <MetaInfo connection="Join">
           <RecordInfo>
-            <Field name="DashboardName" size="1073741823" source="CrossTab:Header:Name:DashboardName:First:JSONParse: " type="V_WString" />
+            <Field name="_type" size="1073741823" source="CrossTab:Header:Name:@type:First:JSON_Parse" type="V_WString" />
+            <Field name="DashboardName" size="1073741823" source="CrossTab:Header:Name:DashboardName:First:JSON_Parse" type="V_WString" />
             <Field name="Desktop" size="1073741823" source="Formula: IIF(!IsNull([_CurrentField_]), [_CurrentField_], [DashboardHeight])" type="V_WString" />
             <Field name="Phone" size="1073741823" source="Formula: IIF(!IsNull([_CurrentField_]), [_CurrentField_], [DashboardHeight])" type="V_WString" />
             <Field name="Tablet" size="1073741823" source="Formula: IIF(!IsNull([_CurrentField_]), [_CurrentField_], [DashboardHeight])" type="V_WString" />
             <Field description="RegEx: Parsed from RegExOut1" name="dashboard_num" size="1073741823" source="CrossTab:Group:First:" type="V_WString" />
-            <Field name="_caption" size="1073741823" source="CrossTab:Header:RegExOut2:@caption:First:JSONParse: " type="V_WString" />
-            <Field name="_captured_sheet" size="1073741823" source="CrossTab:Header:RegExOut2:@captured-sheet:First:JSONParse: " type="V_WString" />
-            <Field name="_id" size="1073741823" source="CrossTab:Header:RegExOut2:@id:First:JSONParse: " type="V_WString" />
+            <Field name="_caption" size="1073741823" source="CrossTab:Header:RegExOut2:@caption:First:JSON_Parse" type="V_WString" />
+            <Field name="_captured_sheet" size="1073741823" source="CrossTab:Header:RegExOut2:@captured-sheet:First:JSON_Parse" type="V_WString" />
+            <Field name="_id" size="1073741823" source="CrossTab:Header:RegExOut2:@id:First:JSON_Parse" type="V_WString" />
           </RecordInfo>
-          <SortInfo>
-            <Field field="DashboardName" order="" />
-          </SortInfo>
         </MetaInfo>
         <MetaInfo connection="Right">
           <RecordInfo>
             <Field description="RegEx: Parsed from RegExOut1" name="dashboard_num" size="1073741823" source="CrossTab:Group:First:" type="V_WString" />
-            <Field name="_caption" size="1073741823" source="CrossTab:Header:RegExOut2:@caption:First:JSONParse: " type="V_WString" />
-            <Field name="_captured_sheet" size="1073741823" source="CrossTab:Header:RegExOut2:@captured-sheet:First:JSONParse: " type="V_WString" />
-            <Field name="_id" size="1073741823" source="CrossTab:Header:RegExOut2:@id:First:JSONParse: " type="V_WString" />
+            <Field name="_caption" size="1073741823" source="CrossTab:Header:RegExOut2:@caption:First:JSON_Parse" type="V_WString" />
+            <Field name="_captured_sheet" size="1073741823" source="CrossTab:Header:RegExOut2:@captured-sheet:First:JSON_Parse" type="V_WString" />
+            <Field name="_id" size="1073741823" source="CrossTab:Header:RegExOut2:@id:First:JSON_Parse" type="V_WString" />
           </RecordInfo>
-          <SortInfo noProgress="True">
-            <Field field="_captured_sheet" />
-          </SortInfo>
         </MetaInfo>
       </Properties>
       <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxJoin" />
@@ -1001,9 +957,9 @@
         </Annotation>
         <MetaInfo connection="Output">
           <RecordInfo>
-            <Field name="JSON_Name" size="1073741823" source="JSONParse: " type="V_WString" />
-            <Field name="JSON_ValueString" size="1073741823" source="JSONParse: " type="V_WString" />
-            <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
+            <Field name="JSON_Name" size="1073741823" source="JSON_Parse" type="V_WString" />
+            <Field name="JSON_ValueString" size="1073741823" source="JSON_Parse" type="V_WString" />
+            <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" source="RegEx: Parsed from JSON_Name" type="Byte" />
             <Field description="RegEx: Parsed from JSON_Name" name="RegExOut1" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
           </RecordInfo>
         </MetaInfo>
@@ -1028,9 +984,9 @@
         </Annotation>
         <MetaInfo connection="Output">
           <RecordInfo>
-            <Field name="JSON_Name" size="1073741823" source="JSONParse: " type="V_WString" />
-            <Field name="JSON_ValueString" size="1073741823" source="JSONParse: " type="V_WString" />
-            <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
+            <Field name="JSON_Name" size="1073741823" source="JSON_Parse" type="V_WString" />
+            <Field name="JSON_ValueString" size="1073741823" source="JSON_Parse" type="V_WString" />
+            <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" source="RegEx: Parsed from JSON_Name" type="Byte" />
             <Field description="RegEx: Parsed from JSON_Name" name="RegExOut1" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
             <Field description="RegEx: Parsed from RegExOut1" name="devicelayout_num" size="1073741823" source="RegEx: Parsed from RegExOut1" type="V_WString" />
             <Field description="RegEx: Parsed from RegExOut1" name="RegExOut2" size="1073741823" source="RegEx: Parsed from RegExOut1" type="V_WString" />
@@ -1070,9 +1026,9 @@
         </Annotation>
         <MetaInfo connection="True">
           <RecordInfo>
-            <Field name="JSON_Name" size="1073741823" source="JSONParse: " type="V_WString" />
-            <Field name="JSON_ValueString" size="1073741823" source="JSONParse: " type="V_WString" />
-            <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
+            <Field name="JSON_Name" size="1073741823" source="JSON_Parse" type="V_WString" />
+            <Field name="JSON_ValueString" size="1073741823" source="JSON_Parse" type="V_WString" />
+            <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" source="RegEx: Parsed from JSON_Name" type="Byte" />
             <Field description="RegEx: Parsed from JSON_Name" name="RegExOut1" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
             <Field description="RegEx: Parsed from RegExOut1" name="devicelayout_num" size="1073741823" source="RegEx: Parsed from RegExOut1" type="V_WString" />
             <Field description="RegEx: Parsed from RegExOut1" name="RegExOut2" size="1073741823" source="RegEx: Parsed from RegExOut1" type="V_WString" />
@@ -1080,9 +1036,9 @@
         </MetaInfo>
         <MetaInfo connection="False">
           <RecordInfo>
-            <Field name="JSON_Name" size="1073741823" source="JSONParse: " type="V_WString" />
-            <Field name="JSON_ValueString" size="1073741823" source="JSONParse: " type="V_WString" />
-            <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
+            <Field name="JSON_Name" size="1073741823" source="JSON_Parse" type="V_WString" />
+            <Field name="JSON_ValueString" size="1073741823" source="JSON_Parse" type="V_WString" />
+            <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" source="RegEx: Parsed from JSON_Name" type="Byte" />
             <Field description="RegEx: Parsed from JSON_Name" name="RegExOut1" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
             <Field description="RegEx: Parsed from RegExOut1" name="devicelayout_num" size="1073741823" source="RegEx: Parsed from RegExOut1" type="V_WString" />
             <Field description="RegEx: Parsed from RegExOut1" name="RegExOut2" size="1073741823" source="RegEx: Parsed from RegExOut1" type="V_WString" />
@@ -1122,49 +1078,20 @@
         </Annotation>
         <MetaInfo connection="True">
           <RecordInfo>
-            <Field name="JSON_Name" size="1073741823" source="JSONParse: " type="V_WString" />
-            <Field name="JSON_ValueString" size="1073741823" source="JSONParse: " type="V_WString" />
-            <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
+            <Field name="JSON_Name" size="1073741823" source="JSON_Parse" type="V_WString" />
+            <Field name="JSON_ValueString" size="1073741823" source="JSON_Parse" type="V_WString" />
+            <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" source="RegEx: Parsed from JSON_Name" type="Byte" />
             <Field description="RegEx: Parsed from JSON_Name" name="RegExOut1" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
             <Field description="RegEx: Parsed from RegExOut1" name="RegExOut2" size="1073741823" source="RegEx: Parsed from RegExOut1" type="V_WString" />
           </RecordInfo>
         </MetaInfo>
         <MetaInfo connection="False">
           <RecordInfo>
-            <Field name="JSON_Name" size="1073741823" source="JSONParse: " type="V_WString" />
-            <Field name="JSON_ValueString" size="1073741823" source="JSONParse: " type="V_WString" />
-            <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
+            <Field name="JSON_Name" size="1073741823" source="JSON_Parse" type="V_WString" />
+            <Field name="JSON_ValueString" size="1073741823" source="JSON_Parse" type="V_WString" />
+            <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" source="RegEx: Parsed from JSON_Name" type="Byte" />
             <Field description="RegEx: Parsed from JSON_Name" name="RegExOut1" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
             <Field description="RegEx: Parsed from RegExOut1" name="RegExOut2" size="1073741823" source="RegEx: Parsed from RegExOut1" type="V_WString" />
-          </RecordInfo>
-        </MetaInfo>
-      </Properties>
-      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxFilter" />
-    </Node>
-    <Node ToolID="47">
-      <GuiSettings Plugin="AlteryxBasePluginsGui.Filter.Filter">
-        <Position x="1014" y="522" />
-      </GuiSettings>
-      <Properties>
-        <Configuration>
-          <Expression>[RegExOut1] IN ("size.@minwidth","size.@minheight")</Expression>
-          <Mode>Custom</Mode>
-        </Configuration>
-        <Annotation DisplayMode="0">
-          <Name />
-          <DefaultAnnotationText>[RegExOut1] IN ("size.@minwidth","size.@minheight")</DefaultAnnotationText>
-          <Left value="False" />
-        </Annotation>
-        <MetaInfo connection="True">
-          <RecordInfo>
-            <Field name="JSON_ValueString" size="1073741823" source="JSONParse: " type="V_WString" />
-            <Field description="RegEx: Parsed from JSON_Name" name="RegExOut1" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
-          </RecordInfo>
-        </MetaInfo>
-        <MetaInfo connection="False">
-          <RecordInfo>
-            <Field name="JSON_ValueString" size="1073741823" source="JSONParse: " type="V_WString" />
-            <Field description="RegEx: Parsed from JSON_Name" name="RegExOut1" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
           </RecordInfo>
         </MetaInfo>
       </Properties>
@@ -1172,11 +1099,13 @@
     </Node>
     <Node ToolID="48">
       <GuiSettings Plugin="AlteryxBasePluginsGui.CrossTab.CrossTab">
-        <Position x="1206" y="522" />
+        <Position x="1110" y="462" />
       </GuiSettings>
       <Properties>
         <Configuration>
-          <GroupFields />
+          <GroupFields>
+            <Field field="StoryName" />
+          </GroupFields>
           <HeaderField field="RegExOut1" />
           <DataField field="JSON_ValueString" />
           <Methods>
@@ -1192,18 +1121,17 @@
         </Annotation>
         <MetaInfo connection="Output">
           <RecordInfo>
-            <Field name="StoryHeight" size="1073741823" source="CrossTab:Header:RegExOut1:StoryHeight:First:JSONParse: " type="V_WString" />
-            <Field name="StoryWidth" size="1073741823" source="CrossTab:Header:RegExOut1:StoryWidth:First:JSONParse: " type="V_WString" />
+            <Field name="StoryName" size="1073741823" source="CrossTab:Group:First:" type="V_WString" />
+            <Field name="StoryHeight" size="1073741823" source="CrossTab:Header:RegExOut1:StoryHeight:First:JSON_Parse" type="V_WString" />
+            <Field name="StoryWidth" size="1073741823" source="CrossTab:Header:RegExOut1:StoryWidth:First:JSON_Parse" type="V_WString" />
           </RecordInfo>
-          <SortInfo>
-          </SortInfo>
         </MetaInfo>
       </Properties>
       <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxCrossTab" />
     </Node>
     <Node ToolID="49">
       <GuiSettings Plugin="AlteryxBasePluginsGui.Formula.Formula">
-        <Position x="1110" y="522" />
+        <Position x="1014" y="462" />
       </GuiSettings>
       <Properties>
         <Configuration>
@@ -1220,7 +1148,8 @@
         </Annotation>
         <MetaInfo connection="Output">
           <RecordInfo>
-            <Field name="JSON_ValueString" size="1073741823" source="JSONParse: " type="V_WString" />
+            <Field name="StoryName" size="1073741823" source="CrossTab:Header:Name:DashboardName:First:JSON_Parse" type="V_WString" />
+            <Field name="JSON_ValueString" size="1073741823" source="JSON_Parse" type="V_WString" />
             <Field description="RegEx: Parsed from JSON_Name" name="RegExOut1" size="1073741823" source="Formula: Switch([RegExOut1],Null(),&#xA;&quot;size.@minwidth&quot;,&quot;StoryWidth&quot;,&#xA;&quot;size.@minheight&quot;,&quot;StoryHeight&quot;)" type="V_WString" />
           </RecordInfo>
         </MetaInfo>
@@ -1256,16 +1185,20 @@
         <MetaInfo connection="Join">
           <RecordInfo>
             <Field name="json" size="1073741823" source="Summarize: Concat - json" type="V_WString" />
-            <Field name="StoryHeight" size="1073741823" source="CrossTab:Header:RegExOut1:StoryHeight:First:JSONParse: " type="V_WString" />
-            <Field name="StoryWidth" size="1073741823" source="CrossTab:Header:RegExOut1:StoryWidth:First:JSONParse: " type="V_WString" />
-            <Field name="Public_name" size="1073741823" source="JSONParse: " type="V_WString" />
+            <Field name="StoryName" size="1073741823" source="CrossTab:Group:First:" type="V_WString" />
+            <Field name="StoryHeight" size="1073741823" source="CrossTab:Header:RegExOut1:StoryHeight:First:JSON_Parse" type="V_WString" />
+            <Field name="StoryWidth" size="1073741823" source="CrossTab:Header:RegExOut1:StoryWidth:First:JSON_Parse" type="V_WString" />
+            <Field name="Public_name" size="1073741823" source="JSON_Parse" type="V_WString" />
+            <Field name="StoryButtonWidth" size="1073741823" source="CrossTab:Header:JSON_Name444:@value:First:JSON_Parse" type="V_WString" />
           </RecordInfo>
         </MetaInfo>
         <MetaInfo connection="Right">
           <RecordInfo>
-            <Field name="StoryHeight" size="1073741823" source="CrossTab:Header:RegExOut1:StoryHeight:First:JSONParse: " type="V_WString" />
-            <Field name="StoryWidth" size="1073741823" source="CrossTab:Header:RegExOut1:StoryWidth:First:JSONParse: " type="V_WString" />
-            <Field name="Public_name" size="1073741823" source="JSONParse: " type="V_WString" />
+            <Field name="StoryName" size="1073741823" source="CrossTab:Group:First:" type="V_WString" />
+            <Field name="StoryHeight" size="1073741823" source="CrossTab:Header:RegExOut1:StoryHeight:First:JSON_Parse" type="V_WString" />
+            <Field name="StoryWidth" size="1073741823" source="CrossTab:Header:RegExOut1:StoryWidth:First:JSON_Parse" type="V_WString" />
+            <Field name="Public_name" size="1073741823" source="JSON_Parse" type="V_WString" />
+            <Field name="StoryButtonWidth" size="1073741823" source="CrossTab:Header:JSON_Name444:@value:First:JSON_Parse" type="V_WString" />
           </RecordInfo>
         </MetaInfo>
       </Properties>
@@ -1278,22 +1211,25 @@
       <Properties>
         <Configuration>
           <FormulaFields>
-            <FormulaField expression="'&lt;div id=&quot;dashboard_'+[Public_name]+'&quot;&gt;&lt;/div&gt;&#xA;&lt;script&gt;load_storyboard(&quot;dashboard_'+[Public_name]+'&quot;,{workbookname:&quot;'+[Public_name]+'&quot;,storyWidth:'+[StoryWidth]+', dashboards: '+[json]+'})&lt;/script&gt;'" field="output" size="1073741823" type="V_WString" enabled="true" />
+            <FormulaField expression="REGEX_Replace([StoryName],&quot;\s&quot;,&quot;&quot;)" field="StoryName" size="1073741823" type="V_WString" enabled="true" />
+            <FormulaField expression="'&lt;link rel=&quot;stylesheet&quot; type=&quot;text/css&quot; href=&quot;https://planbureau-fryslan.github.io/dashboards/styles.css&quot;&gt;&#xA;&lt;script type=&quot;text/javascript&quot; src=&quot;https://planbureau-fryslan.github.io/dashboards/script.js&quot;&gt;&lt;/script&gt;&#xA;&#xA;&lt;div id=&quot;storyboard_'+[Public_name]+'_'+[StoryName]+'&quot;&gt;&lt;/div&gt;&#xA;&lt;script&gt;load_storyboard(&quot;storyboard_'+[Public_name]+'_'+[StoryName]+'&quot;,{workbookname:&quot;'+[Public_name]+'&quot;,'+&#xA;'storyWidth:'+[StoryWidth]+','+&#xA;'StoryButtonWidth:'+IIF(!IsEmpty([StoryButtonWidth]),[StoryButtonWidth],'null')+','+&#xA;'dashboards:'+[json]+'})&lt;/script&gt;'" field="output" size="1073741823" type="V_WString" enabled="true" />
           </FormulaFields>
         </Configuration>
         <Annotation DisplayMode="0">
           <Name />
-          <DefaultAnnotationText>output = '&lt;div id="dashboard_'+[Public_name]+'"&gt;&lt;/div&gt;
-&lt;script&gt;load_storyboard("...</DefaultAnnotationText>
+          <DefaultAnnotationText>StoryName = REGEX_Replace([StoryName],"\s","")
+output = '&lt;link rel="stylesheet" ...</DefaultAnnotationText>
           <Left value="False" />
         </Annotation>
         <MetaInfo connection="Output">
           <RecordInfo>
             <Field name="json" size="1073741823" source="Summarize: Concat - json" type="V_WString" />
-            <Field name="StoryHeight" size="1073741823" source="CrossTab:Header:RegExOut1:StoryHeight:First:JSONParse: " type="V_WString" />
-            <Field name="StoryWidth" size="1073741823" source="CrossTab:Header:RegExOut1:StoryWidth:First:JSONParse: " type="V_WString" />
-            <Field name="Public_name" size="1073741823" source="JSONParse: " type="V_WString" />
-            <Field name="output" size="1073741823" source="Formula: '&lt;div id=&quot;dashboard_'+[Public_name]+'&quot;&gt;&lt;/div&gt;&#xA;&lt;script&gt;load_storyboard(&quot;dashboard_'+[Public_name]+'&quot;,{workbookname:&quot;'+[Public_name]+'&quot;,storyWidth:'+[StoryWidth]+', dashboards: '+[json]+'})&lt;/script&gt;'" type="V_WString" />
+            <Field name="StoryName" size="1073741823" source="Formula: REGEX_Replace([StoryName],&quot;\s&quot;,&quot;&quot;)" type="V_WString" />
+            <Field name="StoryHeight" size="1073741823" source="CrossTab:Header:RegExOut1:StoryHeight:First:JSON_Parse" type="V_WString" />
+            <Field name="StoryWidth" size="1073741823" source="CrossTab:Header:RegExOut1:StoryWidth:First:JSON_Parse" type="V_WString" />
+            <Field name="Public_name" size="1073741823" source="JSON_Parse" type="V_WString" />
+            <Field name="StoryButtonWidth" size="1073741823" source="CrossTab:Header:JSON_Name444:@value:First:JSON_Parse" type="V_WString" />
+            <Field name="output" size="1073741823" source="Formula: '&lt;link rel=&quot;stylesheet&quot; type=&quot;text/css&quot; href=&quot;https://planbureau-fryslan.github.io/dashboards/styles.css&quot;&gt;&#xA;&lt;script type=&quot;text/javascript&quot; src=&quot;https://planbureau-fryslan.github.io/dashboards/script.js&quot;&gt;&lt;/script&gt;&#xA;&#xA;&lt;div id=&quot;storyboard_'+[Public_name]+'_'+[StoryName]+'&quot;&gt;&lt;/div&gt;&#xA;&lt;script&gt;load_storyboard(&quot;storyboard_'+[Public_name]+'_'+[StoryName]+'&quot;,{workbookname:&quot;'+[Public_name]+'&quot;,'+&#xA;'storyWidth:'+[StoryWidth]+','+&#xA;'StoryButtonWidth:'+IIF(!IsEmpty([StoryButtonWidth]),[StoryButtonWidth],'null')+','+&#xA;'dashboards:'+[json]+'})&lt;/script&gt;'" type="V_WString" />
           </RecordInfo>
         </MetaInfo>
       </Properties>
@@ -1316,14 +1252,15 @@
         </Annotation>
         <MetaInfo connection="Output">
           <RecordInfo>
-            <Field name="DashboardName" size="1073741823" source="CrossTab:Header:Name:DashboardName:First:JSONParse: " type="V_WString" />
+            <Field name="_type" size="1073741823" source="CrossTab:Header:Name:@type:First:JSON_Parse" type="V_WString" />
+            <Field name="DashboardName" size="1073741823" source="CrossTab:Header:Name:DashboardName:First:JSON_Parse" type="V_WString" />
             <Field name="Desktop" size="1073741823" source="Formula: IIF(!IsNull([_CurrentField_]), [_CurrentField_], [DashboardHeight])" type="V_WString" />
             <Field name="Phone" size="1073741823" source="Formula: IIF(!IsNull([_CurrentField_]), [_CurrentField_], [DashboardHeight])" type="V_WString" />
             <Field name="Tablet" size="1073741823" source="Formula: IIF(!IsNull([_CurrentField_]), [_CurrentField_], [DashboardHeight])" type="V_WString" />
             <Field description="RegEx: Parsed from RegExOut1" name="dashboard_num" size="1073741823" source="CrossTab:Group:First:" type="V_WString" />
-            <Field name="_caption" size="1073741823" source="CrossTab:Header:RegExOut2:@caption:First:JSONParse: " type="V_WString" />
-            <Field name="_captured_sheet" size="1073741823" source="CrossTab:Header:RegExOut2:@captured-sheet:First:JSONParse: " type="V_WString" />
-            <Field name="_id" size="1073741823" source="CrossTab:Header:RegExOut2:@id:First:JSONParse: " type="V_WString" />
+            <Field name="_caption" size="1073741823" source="CrossTab:Header:RegExOut2:@caption:First:JSON_Parse" type="V_WString" />
+            <Field name="_captured_sheet" size="1073741823" source="CrossTab:Header:RegExOut2:@captured-sheet:First:JSON_Parse" type="V_WString" />
+            <Field name="_id" size="1073741823" source="CrossTab:Header:RegExOut2:@id:First:JSON_Parse" type="V_WString" />
           </RecordInfo>
         </MetaInfo>
       </Properties>
@@ -1393,23 +1330,21 @@
         <MetaInfo connection="Output">
           <RecordInfo>
             <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" source="CrossTab:Group:First:" type="Byte" />
-            <Field name="DashboardHeight" size="1073741823" source="CrossTab:Header:Name:DashboardHeight:First:JSONParse: " type="V_WString" />
-            <Field name="DashboardName" size="1073741823" source="CrossTab:Header:Name:DashboardName:First:JSONParse: " type="V_WString" />
-            <Field name="DashboardWidth" size="1073741823" source="CrossTab:Header:Name:DashboardWidth:First:JSONParse: " type="V_WString" />
+            <Field name="_type" size="1073741823" source="CrossTab:Header:Name:@type:First:JSON_Parse" type="V_WString" />
+            <Field name="DashboardHeight" size="1073741823" source="CrossTab:Header:Name:DashboardHeight:First:JSON_Parse" type="V_WString" />
+            <Field name="DashboardName" size="1073741823" source="CrossTab:Header:Name:DashboardName:First:JSON_Parse" type="V_WString" />
+            <Field name="DashboardWidth" size="1073741823" source="CrossTab:Header:Name:DashboardWidth:First:JSON_Parse" type="V_WString" />
             <Field name="Desktop" size="1073741823" source="Formula: IIF(!IsNull([_CurrentField_]), [_CurrentField_], [DashboardHeight])" type="V_WString" />
             <Field name="Phone" size="1073741823" source="Formula: IIF(!IsNull([_CurrentField_]), [_CurrentField_], [DashboardHeight])" type="V_WString" />
             <Field name="Tablet" size="1073741823" source="Formula: IIF(!IsNull([_CurrentField_]), [_CurrentField_], [DashboardHeight])" type="V_WString" />
           </RecordInfo>
-          <SortInfo>
-            <Field field="dashboard_num" order="" />
-          </SortInfo>
         </MetaInfo>
       </Properties>
       <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxMultiFieldFormula" />
     </Node>
     <Node ToolID="56">
       <GuiSettings Plugin="AlteryxBasePluginsGui.Filter.Filter">
-        <Position x="438" y="294" />
+        <Position x="438" y="378" />
       </GuiSettings>
       <Properties>
         <Configuration>
@@ -1438,7 +1373,7 @@
     </Node>
     <Node ToolID="57">
       <GuiSettings Plugin="AlteryxBasePluginsGui.AppendFields.AppendFields">
-        <Position x="1302" y="522" />
+        <Position x="1206" y="462" />
       </GuiSettings>
       <Properties>
         <Configuration>
@@ -1462,9 +1397,10 @@
         </Annotation>
         <MetaInfo connection="Output">
           <RecordInfo>
-            <Field name="StoryHeight" size="1073741823" source="CrossTab:Header:RegExOut1:StoryHeight:First:JSONParse: " type="V_WString" />
-            <Field name="StoryWidth" size="1073741823" source="CrossTab:Header:RegExOut1:StoryWidth:First:JSONParse: " type="V_WString" />
-            <Field name="Public_name" size="1073741823" source="JSONParse: " type="V_WString" />
+            <Field name="StoryName" size="1073741823" source="CrossTab:Group:First:" type="V_WString" />
+            <Field name="StoryHeight" size="1073741823" source="CrossTab:Header:RegExOut1:StoryHeight:First:JSON_Parse" type="V_WString" />
+            <Field name="StoryWidth" size="1073741823" source="CrossTab:Header:RegExOut1:StoryWidth:First:JSON_Parse" type="V_WString" />
+            <Field name="Public_name" size="1073741823" source="JSON_Parse" type="V_WString" />
           </RecordInfo>
         </MetaInfo>
       </Properties>
@@ -1490,7 +1426,7 @@
         </Annotation>
         <MetaInfo connection="Output">
           <RecordInfo>
-            <Field name="output" size="1073741823" source="Formula: '&lt;div id=&quot;dashboard_'+[Public_name]+'&quot;&gt;&lt;/div&gt;&#xA;&lt;script&gt;load_storyboard(&quot;dashboard_'+[Public_name]+'&quot;,{workbookname:&quot;'+[Public_name]+'&quot;,storyWidth:'+[StoryWidth]+', dashboards: '+[json]+'})&lt;/script&gt;'" type="V_WString" />
+            <Field name="output" size="1073741823" source="Formula: '&lt;div id=&quot;storyboard_'+[Public_name]+'&quot;&gt;&lt;/div&gt;&#xA;&lt;script&gt;load_storyboard(&quot;storyboard_'+[Public_name]+'&quot;,{workbookname:&quot;'+[Public_name]+'&quot;,storyWidth:'+[StoryWidth]+', dashboards: '+[json]+'})&lt;/script&gt;'" type="V_WString" />
           </RecordInfo>
         </MetaInfo>
       </Properties>
@@ -1530,9 +1466,9 @@
         </Annotation>
         <MetaInfo connection="Output">
           <RecordInfo>
-            <Field name="JSON_Name" size="1073741823" source="JSONParse: " type="V_WString" />
-            <Field name="JSON_ValueString" size="1073741823" source="JSONParse: " type="V_WString" />
-            <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
+            <Field name="JSON_Name" size="1073741823" source="JSON_Parse" type="V_WString" />
+            <Field name="JSON_ValueString" size="1073741823" source="JSON_Parse" type="V_WString" />
+            <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" source="RegEx: Parsed from JSON_Name" type="Byte" />
             <Field description="RegEx: Parsed from JSON_Name" name="RegExOut1" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
             <Field description="RegEx: Parsed from RegExOut1" name="RegExOut2" size="1073741823" source="RegEx: Parsed from RegExOut1" type="V_WString" />
           </RecordInfo>
@@ -1556,18 +1492,18 @@
         </Annotation>
         <MetaInfo connection="True">
           <RecordInfo>
-            <Field name="JSON_Name" size="1073741823" source="JSONParse: " type="V_WString" />
-            <Field name="JSON_ValueString" size="1073741823" source="JSONParse: " type="V_WString" />
-            <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
+            <Field name="JSON_Name" size="1073741823" source="JSON_Parse" type="V_WString" />
+            <Field name="JSON_ValueString" size="1073741823" source="JSON_Parse" type="V_WString" />
+            <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" source="RegEx: Parsed from JSON_Name" type="Byte" />
             <Field description="RegEx: Parsed from JSON_Name" name="RegExOut1" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
             <Field description="RegEx: Parsed from RegExOut1" name="RegExOut2" size="1073741823" source="RegEx: Parsed from RegExOut1" type="V_WString" />
           </RecordInfo>
         </MetaInfo>
         <MetaInfo connection="False">
           <RecordInfo>
-            <Field name="JSON_Name" size="1073741823" source="JSONParse: " type="V_WString" />
-            <Field name="JSON_ValueString" size="1073741823" source="JSONParse: " type="V_WString" />
-            <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
+            <Field name="JSON_Name" size="1073741823" source="JSON_Parse" type="V_WString" />
+            <Field name="JSON_ValueString" size="1073741823" source="JSON_Parse" type="V_WString" />
+            <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" source="RegEx: Parsed from JSON_Name" type="Byte" />
             <Field description="RegEx: Parsed from JSON_Name" name="RegExOut1" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
             <Field description="RegEx: Parsed from RegExOut1" name="RegExOut2" size="1073741823" source="RegEx: Parsed from RegExOut1" type="V_WString" />
           </RecordInfo>
@@ -1604,7 +1540,7 @@
         </Annotation>
         <MetaInfo connection="Output">
           <RecordInfo>
-            <Field name="LayoutName" size="7" source="TextInput:" type="String" />
+            <Field name="LayoutName" size="2147483647" source="TextInput:" type="V_String" />
           </RecordInfo>
         </MetaInfo>
       </Properties>
@@ -1665,7 +1601,7 @@
           <RecordInfo>
             <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" source="Summarize: GroupBy - dashboard_num" type="Byte" />
             <Field description="RegEx: Parsed from RegExOut1" name="devicelayout_num" source="Summarize: GroupBy - devicelayout_num" type="Byte" />
-            <Field name="LayoutName" size="7" source="TextInput:" type="String" />
+            <Field name="LayoutName" size="2147483647" source="TextInput:" type="V_String" />
           </RecordInfo>
         </MetaInfo>
       </Properties>
@@ -1714,14 +1650,9 @@
           <RecordInfo>
             <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" source="Summarize: GroupBy - dashboard_num" type="Byte" />
             <Field description="RegEx: Parsed from RegExOut1" name="devicelayout_num" source="Summarize: GroupBy - devicelayout_num" type="Byte" />
-            <Field name="LayoutName" size="7" source="TextInput:" type="String" />
+            <Field name="LayoutName" size="2147483647" source="TextInput:" type="V_String" />
             <Field name="LayoutHeight" size="1073741823" source="CrossTab:Header:Name:LayoutHeight:First:JSONParse: " type="V_WString" />
           </RecordInfo>
-          <SortInfo>
-            <Field field="dashboard_num" order="" />
-            <Field field="devicelayout_num" order="" />
-            <Field field="LayoutName" order="" />
-          </SortInfo>
         </MetaInfo>
       </Properties>
       <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxJoinMultiple" />
@@ -1757,27 +1688,23 @@
         <MetaInfo connection="Left">
           <RecordInfo>
             <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" source="CrossTab:Group:First:" type="Byte" />
-            <Field name="DashboardHeight" size="1073741823" source="CrossTab:Header:Name:DashboardHeight:First:JSONParse: " type="V_WString" />
-            <Field name="DashboardName" size="1073741823" source="CrossTab:Header:Name:DashboardName:First:JSONParse: " type="V_WString" />
-            <Field name="DashboardWidth" size="1073741823" source="CrossTab:Header:Name:DashboardWidth:First:JSONParse: " type="V_WString" />
+            <Field name="_type" size="1073741823" source="CrossTab:Header:Name:@type:First:JSON_Parse" type="V_WString" />
+            <Field name="DashboardHeight" size="1073741823" source="CrossTab:Header:Name:DashboardHeight:First:JSON_Parse" type="V_WString" />
+            <Field name="DashboardName" size="1073741823" source="CrossTab:Header:Name:DashboardName:First:JSON_Parse" type="V_WString" />
+            <Field name="DashboardWidth" size="1073741823" source="CrossTab:Header:Name:DashboardWidth:First:JSON_Parse" type="V_WString" />
           </RecordInfo>
-          <SortInfo noProgress="True">
-            <Field field="dashboard_num" />
-          </SortInfo>
         </MetaInfo>
         <MetaInfo connection="Join">
           <RecordInfo>
             <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" source="CrossTab:Group:First:" type="Byte" />
-            <Field name="DashboardHeight" size="1073741823" source="CrossTab:Header:Name:DashboardHeight:First:JSONParse: " type="V_WString" />
-            <Field name="DashboardName" size="1073741823" source="CrossTab:Header:Name:DashboardName:First:JSONParse: " type="V_WString" />
-            <Field name="DashboardWidth" size="1073741823" source="CrossTab:Header:Name:DashboardWidth:First:JSONParse: " type="V_WString" />
-            <Field name="Desktop" size="1073741823" source="CrossTab:Header:LayoutName:Desktop:First:CrossTab:Header:Name:LayoutHeight:First:JSONParse: " type="V_WString" />
-            <Field name="Phone" size="1073741823" source="CrossTab:Header:LayoutName:Phone:First:CrossTab:Header:Name:LayoutHeight:First:JSONParse: " type="V_WString" />
-            <Field name="Tablet" size="1073741823" source="CrossTab:Header:LayoutName:Tablet:First:CrossTab:Header:Name:LayoutHeight:First:JSONParse: " type="V_WString" />
+            <Field name="_type" size="1073741823" source="CrossTab:Header:Name:@type:First:JSON_Parse" type="V_WString" />
+            <Field name="DashboardHeight" size="1073741823" source="CrossTab:Header:Name:DashboardHeight:First:JSON_Parse" type="V_WString" />
+            <Field name="DashboardName" size="1073741823" source="CrossTab:Header:Name:DashboardName:First:JSON_Parse" type="V_WString" />
+            <Field name="DashboardWidth" size="1073741823" source="CrossTab:Header:Name:DashboardWidth:First:JSON_Parse" type="V_WString" />
+            <Field name="Desktop" size="1073741823" source="CrossTab:Header:LayoutName:Desktop:First:CrossTab:Header:Name:LayoutHeight:First:JSON_Parse" type="V_WString" />
+            <Field name="Phone" size="1073741823" source="CrossTab:Header:LayoutName:Phone:First:CrossTab:Header:Name:LayoutHeight:First:JSON_Parse" type="V_WString" />
+            <Field name="Tablet" size="1073741823" source="CrossTab:Header:LayoutName:Tablet:First:CrossTab:Header:Name:LayoutHeight:First:JSON_Parse" type="V_WString" />
           </RecordInfo>
-          <SortInfo>
-            <Field field="dashboard_num" order="" />
-          </SortInfo>
         </MetaInfo>
         <MetaInfo connection="Right">
           <RecordInfo>
@@ -1792,6 +1719,454 @@
         </MetaInfo>
       </Properties>
       <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxJoin" />
+    </Node>
+    <Node ToolID="59">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.Filter.Filter">
+        <Position x="918" y="90" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <Mode>Simple</Mode>
+          <Simple>
+            <Operator>IsNull</Operator>
+            <Field>_type</Field>
+            <Operands>
+              <IgnoreTimeInDateTime>True</IgnoreTimeInDateTime>
+              <DateType>fixed</DateType>
+              <PeriodDate>2026-12-08 09:42:55</PeriodDate>
+              <PeriodType>
+              </PeriodType>
+              <PeriodCount>0</PeriodCount>
+              <Operand>
+              </Operand>
+              <StartDate>2026-12-08 09:42:55</StartDate>
+              <EndDate>2026-12-08 09:42:55</EndDate>
+            </Operands>
+          </Simple>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText>IsNull([_type])</DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+        <MetaInfo connection="True">
+          <RecordInfo>
+            <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" source="CrossTab:Group:First:" type="Byte" />
+            <Field name="_type" size="1073741823" source="CrossTab:Header:Name:@type:First:JSON_Parse" type="V_WString" />
+            <Field name="DashboardHeight" size="1073741823" source="CrossTab:Header:Name:DashboardHeight:First:JSON_Parse" type="V_WString" />
+            <Field name="DashboardName" size="1073741823" source="CrossTab:Header:Name:DashboardName:First:JSON_Parse" type="V_WString" />
+            <Field name="DashboardWidth" size="1073741823" source="CrossTab:Header:Name:DashboardWidth:First:JSON_Parse" type="V_WString" />
+          </RecordInfo>
+        </MetaInfo>
+        <MetaInfo connection="False">
+          <RecordInfo>
+            <Field description="RegEx: Parsed from JSON_Name" name="dashboard_num" source="CrossTab:Group:First:" type="Byte" />
+            <Field name="_type" size="1073741823" source="CrossTab:Header:Name:@type:First:JSON_Parse" type="V_WString" />
+            <Field name="DashboardHeight" size="1073741823" source="CrossTab:Header:Name:DashboardHeight:First:JSON_Parse" type="V_WString" />
+            <Field name="DashboardName" size="1073741823" source="CrossTab:Header:Name:DashboardName:First:JSON_Parse" type="V_WString" />
+            <Field name="DashboardWidth" size="1073741823" source="CrossTab:Header:Name:DashboardWidth:First:JSON_Parse" type="V_WString" />
+          </RecordInfo>
+        </MetaInfo>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxFilter" />
+    </Node>
+    <Node ToolID="68">
+      <GuiSettings Plugin="Multi-filter.yxmc">
+        <Position x="918" y="462" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <Value name="Check Box (36)">True</Value>
+          <Value name="Text Box (11)">StartsWith([RegExOut1], "zones.zone.zone.zone.1.flipboard.story-points.story-point.")</Value>
+          <Value name="Check Box (37)">True</Value>
+          <Value name="Text Box (12)">[RegExOut1] IN ("size.@minwidth","size.@minheight")</Value>
+          <Value name="Check Box (40)">True</Value>
+          <Value name="Text Box (14)">StartsWith([RegExOut1],"style")</Value>
+          <Value name="Check Box (41)">False</Value>
+          <Value name="Text Box (16)" />
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+        <Dependencies>
+          <Implicit />
+        </Dependencies>
+        <MetaInfo connection="Output 1">
+          <RecordInfo>
+            <Field name="StoryName" size="1073741823" source="CrossTab:Header:Name:DashboardName:First:JSON_Parse" type="V_WString" />
+            <Field name="JSON_ValueString" size="1073741823" source="JSON_Parse" type="V_WString" />
+            <Field description="RegEx: Parsed from JSON_Name" name="RegExOut1" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
+          </RecordInfo>
+        </MetaInfo>
+        <MetaInfo connection="Output 3">
+          <RecordInfo>
+            <Field name="StoryName" size="1073741823" source="CrossTab:Header:Name:DashboardName:First:JSON_Parse" type="V_WString" />
+            <Field name="JSON_ValueString" size="1073741823" source="JSON_Parse" type="V_WString" />
+            <Field description="RegEx: Parsed from JSON_Name" name="RegExOut1" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
+          </RecordInfo>
+        </MetaInfo>
+        <MetaInfo connection="Output 2">
+          <RecordInfo>
+            <Field name="StoryName" size="1073741823" source="CrossTab:Header:Name:DashboardName:First:JSON_Parse" type="V_WString" />
+            <Field name="JSON_ValueString" size="1073741823" source="JSON_Parse" type="V_WString" />
+            <Field description="RegEx: Parsed from JSON_Name" name="RegExOut1" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
+          </RecordInfo>
+        </MetaInfo>
+        <MetaInfo connection="Output 4">
+          <RecordInfo>
+            <Field name="StoryName" size="1073741823" source="CrossTab:Header:Name:DashboardName:First:JSON_Parse" type="V_WString" />
+            <Field name="JSON_ValueString" size="1073741823" source="JSON_Parse" type="V_WString" />
+            <Field description="RegEx: Parsed from JSON_Name" name="RegExOut1" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
+          </RecordInfo>
+        </MetaInfo>
+        <MetaInfo connection="Rest">
+          <RecordInfo>
+            <Field name="StoryName" size="1073741823" source="CrossTab:Header:Name:DashboardName:First:JSON_Parse" type="V_WString" />
+            <Field name="JSON_ValueString" size="1073741823" source="JSON_Parse" type="V_WString" />
+            <Field description="RegEx: Parsed from JSON_Name" name="RegExOut1" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
+          </RecordInfo>
+        </MetaInfo>
+      </Properties>
+      <EngineSettings Macro="C:\Users\BBoorsma\Stichting Fries Sociaal Planbureau\Data - Data-infrastructuur - Data-infrastructuur\03 AlteryxMacros\Multi-filter.yxmc" />
+    </Node>
+    <Node ToolID="70">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.AppendFields.AppendFields">
+        <Position x="1494" y="462" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <CartesianMode>Error</CartesianMode>
+          <SelectConfiguration>
+            <Configuration outputConnection="Output">
+              <OrderChanged value="False" />
+              <CommaDecimal value="False" />
+              <SelectFields>
+                <SelectField field="Source_StoryName" selected="False" input="Source_" />
+                <SelectField field="Source_JSON_Name441" selected="False" input="Source_" />
+                <SelectField field="Source__element" selected="False" input="Source_" />
+                <SelectField field="Source_JSON_Name443" selected="False" input="Source_" />
+                <SelectField field="Source__attr" selected="False" input="Source_" />
+                <SelectField field="Source__value" selected="True" rename="StoryButtonWidth" input="Source_" />
+                <SelectField field="*Unknown" selected="True" />
+              </SelectFields>
+            </Configuration>
+          </SelectConfiguration>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+        <MetaInfo connection="Output">
+          <RecordInfo>
+            <Field name="StoryName" size="1073741823" source="CrossTab:Group:First:" type="V_WString" />
+            <Field name="StoryHeight" size="1073741823" source="CrossTab:Header:RegExOut1:StoryHeight:First:JSON_Parse" type="V_WString" />
+            <Field name="StoryWidth" size="1073741823" source="CrossTab:Header:RegExOut1:StoryWidth:First:JSON_Parse" type="V_WString" />
+            <Field name="Public_name" size="1073741823" source="JSON_Parse" type="V_WString" />
+            <Field name="StoryButtonWidth" size="1073741823" source="CrossTab:Header:JSON_Name444:@value:First:JSON_Parse" type="V_WString" />
+          </RecordInfo>
+        </MetaInfo>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxAppendFields" />
+    </Node>
+    <Node ToolID="61">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.BrowseV2.BrowseV2">
+        <Position x="1494" y="642" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <TempFile>
+          </TempFile>
+          <TempFileDataProfiling />
+          <Layout>
+            <ViewMode>Single</ViewMode>
+            <ViewSize value="100" />
+            <View1>
+              <DefaultTab>Profile</DefaultTab>
+              <Hints>
+                <Table />
+              </Hints>
+            </View1>
+            <View2 />
+          </Layout>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxBrowseV2" />
+    </Node>
+    <Node ToolID="62">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.Join.Join">
+        <Position x="1302" y="642" />
+      </GuiSettings>
+      <Properties>
+        <Configuration joinByRecordPos="False">
+          <JoinInfo connection="Left">
+            <Field field="StoryName" />
+            <Field field="JSON_Name441" />
+          </JoinInfo>
+          <JoinInfo connection="Right">
+            <Field field="StoryName" />
+            <Field field="JSON_Name441" />
+          </JoinInfo>
+          <SelectConfiguration>
+            <Configuration outputConnection="Join">
+              <OrderChanged value="False" />
+              <CommaDecimal value="False" />
+              <SelectFields>
+                <SelectField field="Right_StoryName" selected="False" input="Right_" />
+                <SelectField field="Right_JSON_Name441" selected="False" input="Right_" />
+                <SelectField field="*Unknown" selected="True" />
+              </SelectFields>
+            </Configuration>
+          </SelectConfiguration>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+        <MetaInfo connection="Left">
+          <RecordInfo>
+            <Field name="StoryName" size="1073741823" source="CrossTab:Group:First:" type="V_WString" />
+            <Field description="RegEx: Parsed from RegExOut1" name="JSON_Name441" size="1073741823" source="CrossTab:Group:First:" type="V_WString" />
+            <Field name="_element" size="1073741823" source="CrossTab:Header:JSON_Name442:@element:First:JSON_Parse" type="V_WString" />
+          </RecordInfo>
+        </MetaInfo>
+        <MetaInfo connection="Join">
+          <RecordInfo>
+            <Field name="StoryName" size="1073741823" source="CrossTab:Group:First:" type="V_WString" />
+            <Field description="RegEx: Parsed from RegExOut1" name="JSON_Name441" size="1073741823" source="CrossTab:Group:First:" type="V_WString" />
+            <Field name="_element" size="1073741823" source="CrossTab:Header:JSON_Name442:@element:First:JSON_Parse" type="V_WString" />
+            <Field description="RegEx: Parsed from RegExOut1" name="JSON_Name443" size="1073741823" source="CrossTab:Group:First:" type="V_WString" />
+            <Field name="_attr" size="1073741823" source="CrossTab:Header:JSON_Name444:@attr:First:JSON_Parse" type="V_WString" />
+            <Field name="_value" size="1073741823" source="CrossTab:Header:JSON_Name444:@value:First:JSON_Parse" type="V_WString" />
+          </RecordInfo>
+        </MetaInfo>
+        <MetaInfo connection="Right">
+          <RecordInfo>
+            <Field name="StoryName" size="1073741823" source="CrossTab:Group:First:" type="V_WString" />
+            <Field description="RegEx: Parsed from RegExOut1" name="JSON_Name441" size="1073741823" source="CrossTab:Group:First:" type="V_WString" />
+            <Field description="RegEx: Parsed from RegExOut1" name="JSON_Name443" size="1073741823" source="CrossTab:Group:First:" type="V_WString" />
+            <Field name="_attr" size="1073741823" source="CrossTab:Header:JSON_Name444:@attr:First:JSON_Parse" type="V_WString" />
+            <Field name="_value" size="1073741823" source="CrossTab:Header:JSON_Name444:@value:First:JSON_Parse" type="V_WString" />
+          </RecordInfo>
+        </MetaInfo>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxJoin" />
+    </Node>
+    <Node ToolID="63">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.Filter.Filter">
+        <Position x="1398" y="642" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <Expression>[_element] = "story-point-caption" AND [_attr] = "width"</Expression>
+          <Mode>Custom</Mode>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText>[_element] = "story-point-caption" AND [_attr] = "width"</DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+        <MetaInfo connection="True">
+          <RecordInfo>
+            <Field name="StoryName" size="1073741823" source="CrossTab:Group:First:" type="V_WString" />
+            <Field description="RegEx: Parsed from RegExOut1" name="JSON_Name441" size="1073741823" source="CrossTab:Group:First:" type="V_WString" />
+            <Field name="_element" size="1073741823" source="CrossTab:Header:JSON_Name442:@element:First:JSON_Parse" type="V_WString" />
+            <Field description="RegEx: Parsed from RegExOut1" name="JSON_Name443" size="1073741823" source="CrossTab:Group:First:" type="V_WString" />
+            <Field name="_attr" size="1073741823" source="CrossTab:Header:JSON_Name444:@attr:First:JSON_Parse" type="V_WString" />
+            <Field name="_value" size="1073741823" source="CrossTab:Header:JSON_Name444:@value:First:JSON_Parse" type="V_WString" />
+          </RecordInfo>
+        </MetaInfo>
+        <MetaInfo connection="False">
+          <RecordInfo>
+            <Field name="StoryName" size="1073741823" source="CrossTab:Group:First:" type="V_WString" />
+            <Field description="RegEx: Parsed from RegExOut1" name="JSON_Name441" size="1073741823" source="CrossTab:Group:First:" type="V_WString" />
+            <Field name="_element" size="1073741823" source="CrossTab:Header:JSON_Name442:@element:First:JSON_Parse" type="V_WString" />
+            <Field description="RegEx: Parsed from RegExOut1" name="JSON_Name443" size="1073741823" source="CrossTab:Group:First:" type="V_WString" />
+            <Field name="_attr" size="1073741823" source="CrossTab:Header:JSON_Name444:@attr:First:JSON_Parse" type="V_WString" />
+            <Field name="_value" size="1073741823" source="CrossTab:Header:JSON_Name444:@value:First:JSON_Parse" type="V_WString" />
+          </RecordInfo>
+        </MetaInfo>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxFilter" />
+    </Node>
+    <Node ToolID="64">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.Filter.Filter">
+        <Position x="1110" y="642" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <Mode>Simple</Mode>
+          <Simple>
+            <Operator>=</Operator>
+            <Field>JSON_Name442</Field>
+            <Operands>
+              <IgnoreTimeInDateTime>True</IgnoreTimeInDateTime>
+              <DateType>fixed</DateType>
+              <PeriodDate>2026-12-08 12:07:27</PeriodDate>
+              <PeriodType>
+              </PeriodType>
+              <PeriodCount>0</PeriodCount>
+              <Operand>@element</Operand>
+              <StartDate>2026-12-08 12:07:27</StartDate>
+              <EndDate>2026-12-08 12:07:27</EndDate>
+            </Operands>
+          </Simple>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText>[JSON_Name442] = "@element"</DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+        <MetaInfo connection="True">
+          <RecordInfo>
+            <Field name="StoryName" size="1073741823" source="CrossTab:Header:Name:DashboardName:First:JSON_Parse" type="V_WString" />
+            <Field name="JSON_ValueString" size="1073741823" source="JSON_Parse" type="V_WString" />
+            <Field description="RegEx: Parsed from JSON_Name" name="RegExOut1" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
+            <Field description="RegEx: Parsed from RegExOut1" name="JSON_Name441" size="1073741823" source="RegEx: Parsed from RegExOut1" type="V_WString" />
+            <Field description="RegEx: Parsed from RegExOut1" name="JSON_Name442" size="1073741823" source="RegEx: Parsed from RegExOut1" type="V_WString" />
+            <Field description="RegEx: Parsed from RegExOut1" name="JSON_Name443" size="1073741823" source="RegEx: Parsed from RegExOut1" type="V_WString" />
+            <Field description="RegEx: Parsed from RegExOut1" name="JSON_Name444" size="1073741823" source="RegEx: Parsed from RegExOut1" type="V_WString" />
+          </RecordInfo>
+        </MetaInfo>
+        <MetaInfo connection="False">
+          <RecordInfo>
+            <Field name="StoryName" size="1073741823" source="CrossTab:Header:Name:DashboardName:First:JSON_Parse" type="V_WString" />
+            <Field name="JSON_ValueString" size="1073741823" source="JSON_Parse" type="V_WString" />
+            <Field description="RegEx: Parsed from JSON_Name" name="RegExOut1" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
+            <Field description="RegEx: Parsed from RegExOut1" name="JSON_Name441" size="1073741823" source="RegEx: Parsed from RegExOut1" type="V_WString" />
+            <Field description="RegEx: Parsed from RegExOut1" name="JSON_Name442" size="1073741823" source="RegEx: Parsed from RegExOut1" type="V_WString" />
+            <Field description="RegEx: Parsed from RegExOut1" name="JSON_Name443" size="1073741823" source="RegEx: Parsed from RegExOut1" type="V_WString" />
+            <Field description="RegEx: Parsed from RegExOut1" name="JSON_Name444" size="1073741823" source="RegEx: Parsed from RegExOut1" type="V_WString" />
+          </RecordInfo>
+        </MetaInfo>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxFilter" />
+    </Node>
+    <Node ToolID="65">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.CrossTab.CrossTab">
+        <Position x="1206" y="618" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <GroupFields>
+            <Field field="StoryName" />
+            <Field field="JSON_Name441" />
+          </GroupFields>
+          <HeaderField field="JSON_Name442" />
+          <DataField field="JSON_ValueString" />
+          <Methods>
+            <Method method="First" />
+            <Separator>,</Separator>
+            <FieldSize value="2048" />
+          </Methods>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+        <MetaInfo connection="Output">
+          <RecordInfo>
+            <Field name="StoryName" size="1073741823" source="CrossTab:Group:First:" type="V_WString" />
+            <Field description="RegEx: Parsed from RegExOut1" name="JSON_Name441" size="1073741823" source="CrossTab:Group:First:" type="V_WString" />
+            <Field name="_element" size="1073741823" source="CrossTab:Header:JSON_Name442:@element:First:JSON_Parse" type="V_WString" />
+          </RecordInfo>
+        </MetaInfo>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxCrossTab" />
+    </Node>
+    <Node ToolID="66">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.CrossTab.CrossTab">
+        <Position x="1206" y="678" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <GroupFields>
+            <Field field="StoryName" />
+            <Field field="JSON_Name441" />
+            <Field field="JSON_Name443" />
+          </GroupFields>
+          <HeaderField field="JSON_Name444" />
+          <DataField field="JSON_ValueString" />
+          <Methods>
+            <Method method="First" />
+            <Separator>,</Separator>
+            <FieldSize value="2048" />
+          </Methods>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+        <MetaInfo connection="Output">
+          <RecordInfo>
+            <Field name="StoryName" size="1073741823" source="CrossTab:Group:First:" type="V_WString" />
+            <Field description="RegEx: Parsed from RegExOut1" name="JSON_Name441" size="1073741823" source="CrossTab:Group:First:" type="V_WString" />
+            <Field description="RegEx: Parsed from RegExOut1" name="JSON_Name443" size="1073741823" source="CrossTab:Group:First:" type="V_WString" />
+            <Field name="_attr" size="1073741823" source="CrossTab:Header:JSON_Name444:@attr:First:JSON_Parse" type="V_WString" />
+            <Field name="_value" size="1073741823" source="CrossTab:Header:JSON_Name444:@value:First:JSON_Parse" type="V_WString" />
+          </RecordInfo>
+        </MetaInfo>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxCrossTab" />
+    </Node>
+    <Node ToolID="67">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.RegEx.RegEx">
+        <Position x="1014" y="642" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <Field>RegExOut1</Field>
+          <RegExExpression value="^style\.style-rule\.(?:(\d+)\.)?([^.]*?)(?:\.(?:(\d+)\.)?(.*?))?$" />
+          <CaseInsensitve value="True" />
+          <Method>ParseComplex</Method>
+          <Replace expression="">
+            <CopyUnmatched value="True" />
+          </Replace>
+          <ParseSimple>
+            <SplitToRows value="False" />
+            <RootName>RegExOut1</RootName>
+            <NumFields value="3" />
+            <ErrorHandling>Warn</ErrorHandling>
+          </ParseSimple>
+          <ParseComplex>
+            <Field field="JSON_Name441" type="V_WString" size="1073741823" />
+            <Field field="JSON_Name442" type="V_WString" size="1073741823" />
+            <Field field="JSON_Name443" type="V_WString" size="1073741823" />
+            <Field field="JSON_Name444" type="V_WString" size="1073741823" />
+          </ParseComplex>
+          <Match>
+            <Field>Monitor_Matched</Field>
+            <ErrorUnmatched value="False" />
+          </Match>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+        <MetaInfo connection="Output">
+          <RecordInfo>
+            <Field name="StoryName" size="1073741823" source="CrossTab:Header:Name:DashboardName:First:JSON_Parse" type="V_WString" />
+            <Field name="JSON_ValueString" size="1073741823" source="JSON_Parse" type="V_WString" />
+            <Field description="RegEx: Parsed from JSON_Name" name="RegExOut1" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
+            <Field description="RegEx: Parsed from RegExOut1" name="JSON_Name441" size="1073741823" source="RegEx: Parsed from RegExOut1" type="V_WString" />
+            <Field description="RegEx: Parsed from RegExOut1" name="JSON_Name442" size="1073741823" source="RegEx: Parsed from RegExOut1" type="V_WString" />
+            <Field description="RegEx: Parsed from RegExOut1" name="JSON_Name443" size="1073741823" source="RegEx: Parsed from RegExOut1" type="V_WString" />
+            <Field description="RegEx: Parsed from RegExOut1" name="JSON_Name444" size="1073741823" source="RegEx: Parsed from RegExOut1" type="V_WString" />
+          </RecordInfo>
+        </MetaInfo>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxRegEx" />
     </Node>
   </Nodes>
   <Connections>
@@ -1865,11 +2240,7 @@
     </Connection>
     <Connection>
       <Origin ToolID="18" Connection="Output" />
-      <Destination ToolID="54" Connection="Left" />
-    </Connection>
-    <Connection>
-      <Origin ToolID="53" Connection="Output" />
-      <Destination ToolID="54" Connection="Right" />
+      <Destination ToolID="59" Connection="Input" />
     </Connection>
     <Connection name="#2">
       <Origin ToolID="20" Connection="Output" />
@@ -1884,7 +2255,7 @@
       <Destination ToolID="50" Connection="Left" />
     </Connection>
     <Connection>
-      <Origin ToolID="57" Connection="Output" />
+      <Origin ToolID="70" Connection="Output" />
       <Destination ToolID="50" Connection="Right" />
     </Connection>
     <Connection>
@@ -1900,24 +2271,16 @@
       <Destination ToolID="20" Connection="Input" />
     </Connection>
     <Connection>
-      <Origin ToolID="27" Connection="True" />
-      <Destination ToolID="28" Connection="Left" />
-    </Connection>
-    <Connection>
       <Origin ToolID="27" Connection="False" />
       <Destination ToolID="28" Connection="Right" />
     </Connection>
     <Connection>
+      <Origin ToolID="59" Connection="False" />
+      <Destination ToolID="28" Connection="Left" />
+    </Connection>
+    <Connection>
       <Origin ToolID="28" Connection="Join" />
-      <Destination ToolID="30" Connection="Input" />
-    </Connection>
-    <Connection>
-      <Origin ToolID="30" Connection="True" />
-      <Destination ToolID="31" Connection="Input" />
-    </Connection>
-    <Connection>
-      <Origin ToolID="30" Connection="False" />
-      <Destination ToolID="47" Connection="Input" />
+      <Destination ToolID="68" Connection="Input" />
     </Connection>
     <Connection>
       <Origin ToolID="31" Connection="Output" />
@@ -1968,10 +2331,6 @@
       <Destination ToolID="39" Connection="Input" />
     </Connection>
     <Connection>
-      <Origin ToolID="47" Connection="True" />
-      <Destination ToolID="49" Connection="Input" />
-    </Connection>
-    <Connection>
       <Origin ToolID="48" Connection="Output" />
       <Destination ToolID="57" Connection="Targets" />
     </Connection>
@@ -1994,6 +2353,22 @@
     <Connection>
       <Origin ToolID="52" Connection="Output" />
       <Destination ToolID="26" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="53" Connection="Output" />
+      <Destination ToolID="54" Connection="Right" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="59" Connection="True" />
+      <Destination ToolID="54" Connection="Left" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="57" Connection="Output" />
+      <Destination ToolID="70" Connection="Targets" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="63" Connection="True" />
+      <Destination ToolID="70" Connection="Source" />
     </Connection>
     <Connection>
       <Origin ToolID="58" Connection="Output" />
@@ -2023,6 +2398,46 @@
       <Origin ToolID="54" Connection="Join" />
       <Destination ToolID="55" Connection="Input" />
     </Connection>
+    <Connection>
+      <Origin ToolID="68" Connection="Output 1" />
+      <Destination ToolID="31" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="68" Connection="Output 2" />
+      <Destination ToolID="49" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="68" Connection="Output 3" />
+      <Destination ToolID="67" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="62" Connection="Join" />
+      <Destination ToolID="63" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="63" Connection="True" />
+      <Destination ToolID="61" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="64" Connection="True" />
+      <Destination ToolID="65" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="64" Connection="False" />
+      <Destination ToolID="66" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="65" Connection="Output" />
+      <Destination ToolID="62" Connection="Left" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="66" Connection="Output" />
+      <Destination ToolID="62" Connection="Right" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="67" Connection="Output" />
+      <Destination ToolID="64" Connection="Input" />
+    </Connection>
   </Connections>
   <Properties>
     <Memory default="True" />
@@ -2034,6 +2449,7 @@
     <CancelOnError value="False" />
     <DisableBrowse value="False" />
     <EnablePerformanceProfiling value="False" />
+    <RunWithE2 value="True" />
     <DefaultTZ value="Local" />
     <PredictiveToolsCodePage value="1252" />
     <DisableAllOutput value="False" />
@@ -2130,6 +2546,8 @@
         <Tool ToolId="4" Selected="False" />
         <Tool ToolId="9" Selected="False" />
         <Tool ToolId="3" Selected="False" />
+        <Tool ToolId="61" Selected="False" />
+        <Tool ToolId="68" Selected="True" />
       </Wiz_OpenOutputTools>
       <Wiz_OutputMessage />
       <Wiz_NoOutputFilesMessage />
