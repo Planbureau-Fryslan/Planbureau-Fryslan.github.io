@@ -81,7 +81,7 @@ function load_storyboard(container,config) {
 			// Ervoor zorgen dat het embedding-script van Tableau Public niet alsnog de Phone-layout geeft.
 			dashboardheight = 500
 		}
-		storybuttons.innerHTML += `<div class="storybutton" style="width: ${StoryButtonWidth}" onclick="switch_view('${container}','${dashboard.name}')" id="button_${container}_${dashboard.name}">${dashboard.caption}</div>`
+		storybuttons.innerHTML += `<div class="storybutton" style="width: ${StoryButtonWidth}px" onclick="switch_view('${container}','${dashboard.name}')" id="button_${container}_${dashboard.name}">${dashboard.caption}</div>`
 		content = `<div class='tableauContainer' id='tableau_${container}_${dashboard.name}'>
 				<div class='tableauPlaceholder' id='viz_${container}_${dashboard.name}' style='position: relative'>
 					<object class='tableauViz'  style='display:none;width:${dashboardwidth};height:${dashboardheight+27}px'>
