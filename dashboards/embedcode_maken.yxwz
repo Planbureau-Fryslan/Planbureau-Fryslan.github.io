@@ -79,7 +79,7 @@
       </GuiSettings>
       <Properties>
         <Configuration>
-          <TempFile>C:\Users\BBoorsma\AppData\Local\Temp\Engine_92784_a5f760befa3a4442bc39f75766c05b6a_\Engine_92784_1488914ae8424795ab64d3b2fa3d69e3~.yxdb</TempFile>
+          <TempFile>C:\Users\BBoorsma\AppData\Local\Temp\Engine_64412_88a98d8e03e24fc986d99ab045c283f8_\Engine_64412_adfcf726dcb84b728e0d119c80a69275~.yxdb</TempFile>
           <TempFileDataProfiling />
           <Layout>
             <ViewMode>Single</ViewMode>
@@ -246,7 +246,7 @@
       </GuiSettings>
       <Properties>
         <Configuration>
-          <TempFile>C:\Users\BBoorsma\AppData\Local\Temp\Engine_92784_a5f760befa3a4442bc39f75766c05b6a_\Engine_92784_ac935135771f415dab20250f8656d6bc~.yxdb</TempFile>
+          <TempFile>C:\Users\BBoorsma\AppData\Local\Temp\Engine_64412_88a98d8e03e24fc986d99ab045c283f8_\Engine_64412_b398a5e6ac96414e9b97ca6885499f5a~.yxdb</TempFile>
           <TempFileDataProfiling />
           <Layout>
             <ViewMode>Single</ViewMode>
@@ -420,7 +420,7 @@
       </GuiSettings>
       <Properties>
         <Configuration>
-          <TempFile>C:\Users\BBoorsma\AppData\Local\Temp\Engine_92784_a5f760befa3a4442bc39f75766c05b6a_\Engine_92784_cad2c723ad0c40eba16bb8d3f1a04c17~.yxdb</TempFile>
+          <TempFile>C:\Users\BBoorsma\AppData\Local\Temp\Engine_64412_88a98d8e03e24fc986d99ab045c283f8_\Engine_64412_1c262c51a6cf4ac3b5b278382cac6f6e~.yxdb</TempFile>
           <TempFileDataProfiling />
           <Layout>
             <ViewMode>Single</ViewMode>
@@ -563,6 +563,7 @@
             <Field name="Desktop" size="1073741823" source="Formula: IIF(!IsNull([_CurrentField_]), [_CurrentField_], [DashboardHeight])" type="V_WString" />
             <Field name="Phone" size="1073741823" source="Formula: IIF(!IsNull([_CurrentField_]), [_CurrentField_], [DashboardHeight])" type="V_WString" />
             <Field name="Tablet" size="1073741823" source="Formula: IIF(!IsNull([_CurrentField_]), [_CurrentField_], [DashboardHeight])" type="V_WString" />
+            <Field name="StoryName" size="1073741823" source="CrossTab:Group:First:" type="V_WString" />
             <Field description="RegEx: Parsed from RegExOut1" name="dashboard_num" size="1073741823" source="CrossTab:Group:First:" type="V_WString" />
             <Field name="_caption" size="1073741823" source="CrossTab:Header:RegExOut2:@caption:First:JSON_Parse" type="V_WString" />
             <Field name="_captured_sheet" size="1073741823" source="CrossTab:Header:RegExOut2:@captured-sheet:First:JSON_Parse" type="V_WString" />
@@ -728,7 +729,7 @@
       </GuiSettings>
       <Properties>
         <Configuration>
-          <TempFile>C:\Users\BBoorsma\AppData\Local\Temp\Engine_92784_a5f760befa3a4442bc39f75766c05b6a_\Engine_92784_0accebc18cb64b6a80d7d0a760072549~.yxdb</TempFile>
+          <TempFile>C:\Users\BBoorsma\AppData\Local\Temp\Engine_64412_88a98d8e03e24fc986d99ab045c283f8_\Engine_64412_20b1504441ff49b191919a3336a6684c~.yxdb</TempFile>
           <TempFileDataProfiling />
           <Layout>
             <ViewMode>Single</ViewMode>
@@ -757,7 +758,7 @@
       <Properties>
         <Configuration>
           <Field>RegExOut1</Field>
-          <RegExExpression value="zones\.zone\.zone\.zone\.1\.flipboard\.story-points\.story-point\.(\d+)\.(.*)" />
+          <RegExExpression value="zones\.(?:zone\.){3,}1\.flipboard\.story-points\.story-point\.(\d+)\.(.*)" />
           <CaseInsensitve value="True" />
           <Method>ParseComplex</Method>
           <Replace expression="">
@@ -820,6 +821,7 @@
         </Annotation>
         <MetaInfo connection="Output">
           <RecordInfo>
+            <Field name="StoryName" size="1073741823" source="CrossTab:Group:First:" type="V_WString" />
             <Field description="RegEx: Parsed from RegExOut1" name="dashboard_num" size="1073741823" source="CrossTab:Group:First:" type="V_WString" />
             <Field name="_caption" size="1073741823" source="CrossTab:Header:RegExOut2:@caption:First:JSON_Parse" type="V_WString" />
             <Field name="_captured_sheet" size="1073741823" source="CrossTab:Header:RegExOut2:@captured-sheet:First:JSON_Parse" type="V_WString" />
@@ -878,6 +880,7 @@
             <Field name="Desktop" size="1073741823" source="Formula: IIF(!IsNull([_CurrentField_]), [_CurrentField_], [DashboardHeight])" type="V_WString" />
             <Field name="Phone" size="1073741823" source="Formula: IIF(!IsNull([_CurrentField_]), [_CurrentField_], [DashboardHeight])" type="V_WString" />
             <Field name="Tablet" size="1073741823" source="Formula: IIF(!IsNull([_CurrentField_]), [_CurrentField_], [DashboardHeight])" type="V_WString" />
+            <Field name="StoryName" size="1073741823" source="CrossTab:Group:First:" type="V_WString" />
             <Field description="RegEx: Parsed from RegExOut1" name="dashboard_num" size="1073741823" source="CrossTab:Group:First:" type="V_WString" />
             <Field name="_caption" size="1073741823" source="CrossTab:Header:RegExOut2:@caption:First:JSON_Parse" type="V_WString" />
             <Field name="_captured_sheet" size="1073741823" source="CrossTab:Header:RegExOut2:@captured-sheet:First:JSON_Parse" type="V_WString" />
@@ -886,6 +889,7 @@
         </MetaInfo>
         <MetaInfo connection="Right">
           <RecordInfo>
+            <Field name="StoryName" size="1073741823" source="CrossTab:Group:First:" type="V_WString" />
             <Field description="RegEx: Parsed from RegExOut1" name="dashboard_num" size="1073741823" source="CrossTab:Group:First:" type="V_WString" />
             <Field name="_caption" size="1073741823" source="CrossTab:Header:RegExOut2:@caption:First:JSON_Parse" type="V_WString" />
             <Field name="_captured_sheet" size="1073741823" source="CrossTab:Header:RegExOut2:@captured-sheet:First:JSON_Parse" type="V_WString" />
@@ -1257,6 +1261,7 @@ output = '&lt;link rel="stylesheet" ...</DefaultAnnotationText>
             <Field name="Desktop" size="1073741823" source="Formula: IIF(!IsNull([_CurrentField_]), [_CurrentField_], [DashboardHeight])" type="V_WString" />
             <Field name="Phone" size="1073741823" source="Formula: IIF(!IsNull([_CurrentField_]), [_CurrentField_], [DashboardHeight])" type="V_WString" />
             <Field name="Tablet" size="1073741823" source="Formula: IIF(!IsNull([_CurrentField_]), [_CurrentField_], [DashboardHeight])" type="V_WString" />
+            <Field name="StoryName" size="1073741823" source="CrossTab:Group:First:" type="V_WString" />
             <Field description="RegEx: Parsed from RegExOut1" name="dashboard_num" size="1073741823" source="CrossTab:Group:First:" type="V_WString" />
             <Field name="_caption" size="1073741823" source="CrossTab:Header:RegExOut2:@caption:First:JSON_Parse" type="V_WString" />
             <Field name="_captured_sheet" size="1073741823" source="CrossTab:Header:RegExOut2:@captured-sheet:First:JSON_Parse" type="V_WString" />
@@ -1777,7 +1782,7 @@ output = '&lt;link rel="stylesheet" ...</DefaultAnnotationText>
       <Properties>
         <Configuration>
           <Value name="Check Box (36)">True</Value>
-          <Value name="Text Box (11)">StartsWith([RegExOut1], "zones.zone.zone.zone.1.flipboard.story-points.story-point.")</Value>
+          <Value name="Text Box (11)">REGEX_Match([RegExOut1], "^zones\.(?:zone\.){3,}1\.flipboard\.story-points\.story-point\.(\d+)\.(@.*)")</Value>
           <Value name="Check Box (37)">True</Value>
           <Value name="Text Box (12)">[RegExOut1] IN ("size.@minwidth","size.@minheight")</Value>
           <Value name="Check Box (40)">True</Value>
@@ -1800,14 +1805,14 @@ output = '&lt;link rel="stylesheet" ...</DefaultAnnotationText>
             <Field description="RegEx: Parsed from JSON_Name" name="RegExOut1" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
           </RecordInfo>
         </MetaInfo>
-        <MetaInfo connection="Output 3">
+        <MetaInfo connection="Output 2">
           <RecordInfo>
             <Field name="StoryName" size="1073741823" source="CrossTab:Header:Name:DashboardName:First:JSON_Parse" type="V_WString" />
             <Field name="JSON_ValueString" size="1073741823" source="JSON_Parse" type="V_WString" />
             <Field description="RegEx: Parsed from JSON_Name" name="RegExOut1" size="1073741823" source="RegEx: Parsed from JSON_Name" type="V_WString" />
           </RecordInfo>
         </MetaInfo>
-        <MetaInfo connection="Output 2">
+        <MetaInfo connection="Output 3">
           <RecordInfo>
             <Field name="StoryName" size="1073741823" source="CrossTab:Header:Name:DashboardName:First:JSON_Parse" type="V_WString" />
             <Field name="JSON_ValueString" size="1073741823" source="JSON_Parse" type="V_WString" />
@@ -1877,8 +1882,7 @@ output = '&lt;link rel="stylesheet" ...</DefaultAnnotationText>
       </GuiSettings>
       <Properties>
         <Configuration>
-          <TempFile>
-          </TempFile>
+          <TempFile>C:\Users\BBoorsma\AppData\Local\Temp\Engine_64412_88a98d8e03e24fc986d99ab045c283f8_\Engine_64412_57878dd3de7044088526b76f3a259608~.yxdb</TempFile>
           <TempFileDataProfiling />
           <Layout>
             <ViewMode>Single</ViewMode>
