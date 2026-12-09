@@ -44,14 +44,14 @@ function load_storyboard(container,config) {
 			- heights: De hoogtes van de dashboards: Desktop, Tablet en Phone
 		De configuratie in 'config' kan gegenereerd worden met de Alteryx App embedcode_maken.yxwz
 	*/
-	const dashboardcontainer = $(`#${container}`)
+	const storyboardcontainer = $(`#${container}`)
 	console.log('container:',container)
 
 
 	const storybuttonscontainer = document.createElement('div')
 	storybuttonscontainer.id = `${container}_storybuttonscontainer`
 	storybuttonscontainer.classList.add('storybuttonscontainer')
-	dashboardcontainer.appendChild(storybuttonscontainer)
+	storyboardcontainer.appendChild(storybuttonscontainer)
 	
 	const storybuttons = document.createElement('div')
 	storybuttons.id = `${container}_storybuttons`
@@ -61,11 +61,15 @@ function load_storyboard(container,config) {
 	const dashboarddiv = document.createElement('div')
 	dashboarddiv.id = `${container}_dashboard`
 	dashboarddiv.classList.add('dashboard')
-	dashboardcontainer.appendChild(dashboarddiv)
+	storyboardcontainer.appendChild(dashboarddiv)
 
 	if (device == null) {
 		// get_layout alleen uitvoeren bij het eerste dashboard, omdat dit voor alle dashboards hetzelfde is (alleen afhankelijk van breedte van het scherm)
 		get_layout(dashboarddiv,config)
+	}
+	if (device == 'P') {
+		// Wat ruimte creëren t.o.v. i-knop.
+		storyboardcontainer.style.paddingTop = '1em'
 	}
 
 	const StoryButtonWidth = config.StoryButtonWidth ? config.StoryButtonWidth : 150
